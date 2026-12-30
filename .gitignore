@@ -1,0 +1,51 @@
+# Default: ignore everything that is not explicitly part of the project below.
+# (work/ holds ~2,500 scratch files; only rebuild sources, tests and the
+# artwork sources used by pack.py are tracked.)
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/DEPLOY.md
+!/vercel.json
+!/.vercelignore
+!/outputs/
+!/work/
+
+# Internal handoff files in outputs/ are not part of the public repo/site.
+/outputs/AI-HANDOFF.txt
+/outputs/project-paths.txt
+/outputs/PS5-menu-references.zip
+
+# work/: only keep what build.cjs, pack.py and the tests need.
+/work/**
+!/work/react/
+/work/react/**
+!/work/react/build.cjs
+!/work/react/components.jsx
+!/work/react/pin.css
+!/work/react/package.json
+!/work/react/package-lock.json
+!/work/home.txt
+!/work/picker.html
+!/work/pack.py
+!/work/audit.py
+!/work/testoffers.py
+!/work/testpin.py
+!/work/padcheck.py
+!/work/g*-0.jpg
+!/work/g1-4.jpg
+!/work/g1-5.jpg
+!/work/g14-1.jpg
+!/work/g14-2.jpg
+!/work/4l.png
+!/work/9l.png
+!/work/13l.png
+!/work/15l.png
+!/work/9h.jpg
+!/work/13h.jpg
+!/work/15h.jpg
+!/work/1817070library_600x900.jpg
+!/work/hi1.jpg
+!/work/hi14.jpg
+!/work/*library_hero.jpg
+!/work/*logo.png

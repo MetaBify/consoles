@@ -1,0 +1,1084 @@
+<style>
+#home{display:none;position:fixed;inset:0;background:#0a101d;overflow:hidden;font-weight:350}
+.inside main,.inside header,.inside footer{visibility:hidden}.inside #home{display:block;animation:boot .48s both}
+@keyframes boot{from{opacity:0;transform:scale(1.05);filter:blur(16px)}}
+@keyframes lift{from{opacity:0;transform:translateY(22px)}}
+@keyframes fade{from{opacity:0}}
+#wall,#wall img,#shade{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#wall img{animation:fade .5s both}
+#shade{background:linear-gradient(180deg,#040711ab,transparent 42%,#03061036 65%,#03050bec),linear-gradient(90deg,#030711bc,transparent 75%)}
+#bar,#rail,#hero,#hints{position:absolute;display:flex;align-items:center}
+#bar{top:5%;left:7%;right:5%;gap:2.6vw;font-size:clamp(16px,1.9vw,38px)}
+#bar button{color:#ffffffae;font-weight:400;line-height:1.5}#bar button.chosen,#bar button:hover{color:white}
+#bar svg{width:1.85em;height:1.35em;vertical-align:middle}
+#bar .avatar{background:linear-gradient(135deg,#82eaff,#4850db 65%,#210c62);width:1.6em;border-radius:100%;color:white;font-size:.95em}
+#bar .focus,#hints button:hover{text-decoration:underline;text-underline-offset:7px}
+#rail{top:14%;left:10%;align-items:flex-start;gap:.92vw;transition:transform .38s cubic-bezier(.18,.75,.22,1)}
+.tile{width:6.5vw;height:6.5vw;border-radius:1vw;background-size:cover;background-position:center;flex:none;transition:width .34s,height .34s,opacity .28s;opacity:.82;box-shadow:0 6px 15px #0003;font-weight:600;font-size:1.15vw}
+.tile.hot{width:9.9vw;height:9.9vw;opacity:1;outline:2px solid #fff;outline-offset:4px}
+.tile:hover{opacity:1}
+#caption{position:absolute;top:calc(14% + 7.7vw);left:21.5%;font-size:clamp(14px,1.55vw,34px);text-shadow:0 1px 5px #000}
+#hero{bottom:15%;left:10%;align-items:flex-start;flex-direction:column;max-width:52vw;gap:2.2vh}
+#hero img{width:30vw;height:19vh;object-fit:contain;object-position:left center;filter:drop-shadow(0 3px 6px #0006)}
+#hero strong{font-size:4vw;line-height:1.05}#hero small{font-size:clamp(12px,1.26vw,25px);text-shadow:0 1px 5px black}
+#hero button{border-radius:40px;background:#ffffff30;backdrop-filter:blur(20px);padding:.75em 3em;font-weight:500;font-size:clamp(13px,1.25vw,26px)}
+#hero button:hover,#hero .focus{color:#111;background:white}
+#hints{bottom:4%;right:5%;gap:2vw;font-size:clamp(12px,1.1vw,22px)}
+#overlay:not(:empty){position:absolute;inset:0;display:grid;place-items:center;background:#02050e99;backdrop-filter:blur(18px);animation:fade .2s}
+.box{width:min(82vw,980px);max-height:86vh;overflow:auto;background:#111623e8;border:1px solid #ffffff20;border-radius:22px;padding:3vw;animation:lift .32s}
+.box h2{margin:0 0 18px;font-size:clamp(20px,2.1vw,40px);font-weight:400}
+.box button{border-radius:9px;padding:13px;text-align:left;background:#ffffff0d}
+.box .focused,.box button:hover{background:#ffffff30;outline:2px solid white;outline-offset:2px}
+.box input{width:100%;background:#0003;color:white;padding:12px;border:1px solid #fff6;margin-bottom:16px;font:inherit}
+.items{display:grid;gap:13px}.grid{grid-template-columns:repeat(6,1fr)}.grid button{padding:0;aspect-ratio:1;background-size:cover!important;background-position:center!important}
+.box p{line-height:1.6;color:#ced7e5}.box .close{float:right;padding:6px 14px}
+#padHint{display:none}.pad #padHint{display:block}.pad footer div{display:none}
+@media(max-width:760px){.grid{grid-template-columns:repeat(4,1fr)}#bar{left:4%;gap:2vw}#bar time{visibility:visible;font-size:13px}#rail{top:18%}.tile{width:12vw;height:12vw;font-size:2vw}.tile.hot{width:17vw;height:17vw}#caption{left:10%;top:calc(18% + 21vw)}#hero{max-width:80vw}#hero img{width:55vw}#hero strong{font-size:7vw}#hints{right:3%}}
+@media(max-height:500px){#hero img{height:12vh}#hero{bottom:12%}#hero button{padding:6px 18px}#caption{top:38%;left:30%}.tile.hot{width:10vw;height:10vw}.tile{width:7vw;height:7vw}}
+#bar{left:6.1%;right:5.7%;top:4%;gap:2.35vw;font-size:clamp(16px,2.1vw,40px)}
+#bar button{font-weight:350}#bar button:first-child{margin-right:1vw}#bar button.chosen{font-weight:500}
+#bar svg{width:1.04em;height:1.04em}#bar time{font-size:.87em}
+#bar .avatar{font-size:.76em;position:relative}#bar .avatar:after{content:'';position:absolute;bottom:0;right:0;width:28%;height:28%;border-radius:100%;background:#57cc62;border:2px solid #182232}
+#rail{gap:.7vw;top:13%;left:10.4%}.tile{opacity:1}.tile.hot{outline:2px solid #ffffffeb;outline-offset:3px;box-shadow:0 0 0 3px #0006,0 0 18px #ffffff42}
+.tile svg{width:65%;vertical-align:middle}
+#caption{top:calc(13% + 7.65vw);left:21.7%;font-weight:350}
+#caption[data-platform]:before{content:attr(data-platform);display:inline-block;font-size:.57em;vertical-align:middle;border:1px solid #fffc;border-radius:3px;padding:.05em .38em;margin-right:.8em;font-weight:600;letter-spacing:.04em}
+#hero{left:10.4%;bottom:16%;gap:2vh}
+#hero img{width:32vw;height:20vh}
+#hero small{font-size:clamp(14px,1.42vw,28px);max-width:38vw;line-height:1.4}
+#actions{display:flex;gap:1vw;align-items:center;margin-top:1.3vh}
+#actions button{height:3.85vw;min-height:38px;padding:0;width:17vw;min-width:140px;background:#ffffff32;font-size:clamp(14px,1.42vw,28px);font-weight:500}
+#actions .more{width:3.85vw;min-width:38px;letter-spacing:.13em}
+#actions button:hover,#actions button.focus{background:#fff;color:#161923;outline:2px solid white;outline-offset:3px}
+#progress{position:absolute;bottom:16%;right:5.7%;display:flex;align-items:center;gap:1.5vw;background:#06081388;border-radius:1vw;padding:1.4vw 1.8vw;backdrop-filter:blur(16px);text-align:left}
+#progress:empty{display:none}#progress svg{width:3.2vw}#progress span{font-size:1.1vw;color:#ddd}#progress b{display:block;color:white;font-size:1.8vw;font-weight:400;margin-top:.25em}
+#progress.focus,#progress:hover{outline:2px solid white;outline-offset:3px}
+#hints{opacity:.78}
+#shade{background:linear-gradient(180deg,#0407119c,transparent 40%,#03061016 60%,#03050be8),linear-gradient(90deg,#030711bc,transparent 75%)}
+@media(max-width:760px){#rail{top:16%}#caption{top:calc(16% + 21vw);left:10%}#hero{bottom:24%}#hero img{width:60vw}#hero small{max-width:77vw}#progress{bottom:10%;left:10%;right:auto;padding:10px 15px;gap:15px}#progress span{font-size:12px}#progress b{font-size:16px}#progress svg{width:30px}}
+@media(max-height:500px){#caption{left:22%;top:calc(14% + 7.5vw)}#hero{bottom:14%;gap:1vh}#hero img{height:13vh;width:32vw}#hero small{font-size:12px;max-width:58vw}#progress{left:auto;right:5%;bottom:14%}#actions button{min-height:30px}#actions .more{min-width:30px}}
+#intro{position:absolute;inset:0;background:#000;width:100%;height:100%;cursor:default}
+#intro img:first-child{width:100%;height:100%;object-fit:contain;display:block}
+#intro img:last-child{position:absolute;left:12%;top:50%;transform:translateY(-50%);width:min(27vw,48vh);filter:drop-shadow(0 6px 12px #0005)}
+#launch{position:absolute;inset:0;background:#030309;overflow:hidden}
+#launch .night{position:absolute;inset:0;background:linear-gradient(#050519,#342053 46%,#df567c 73%,#ffb562 84%,#170e2d);animation:dawn 2s both}
+@keyframes dawn{from{opacity:0;transform:scale(1.09)}}
+.night svg{width:100%;height:100%}
+#launch .splash{position:absolute;inset:0;display:grid;place-content:center;background:#020208;animation:outro 2.8s forwards}
+@keyframes outro{0%,75%{opacity:1}100%{opacity:0}}
+.splash b{font:900 italic clamp(90px,18vw,260px) Arial;letter-spacing:-.11em;padding-right:.18em;background:linear-gradient(165deg,#88f8ff,#ab83ff 47%,#ff719a 70%,#ffc26b);background-clip:text;color:transparent;animation:spark 2.6s both}
+@keyframes spark{0%{opacity:0;filter:blur(24px);transform:scale(.62)}38%{opacity:1;filter:blur(0)}100%{transform:scale(1.09);filter:drop-shadow(0 0 24px #d75aff88)}}
+#launch .meter{position:absolute;bottom:7%;right:5%;width:clamp(190px,24vw,480px);font:500 13px "Segoe UI";letter-spacing:.18em;text-align:left;text-transform:uppercase}
+.meter b{float:right;font-weight:400}.meter div{margin-top:12px;background:#fff3;height:3px}.meter i{display:block;height:100%;background:#fff;box-shadow:0 0 12px #fff;width:0;transition:width .18s linear}
+#intro .cover{object-fit:cover!important}
+#intro .title{position:absolute;left:8%;top:48%;max-width:48%;font-size:4vw;text-shadow:0 2px 15px #000}
+.record{display:flex;align-items:center;gap:15px;padding:14px 0;border-top:1px solid #fff2}
+.record svg{width:34px}.record small{margin-left:auto;color:#b1bbcc}.record img{width:60px;border-radius:8px}
+#launch video{width:100%;height:100%;object-fit:contain}
+#startup,.leaving{position:fixed;inset:0;width:100%;height:100%;background:#000;z-index:90;cursor:none}
+#startup canvas,#startup video,.leaving canvas,.leaving video{display:block;width:100%;height:100%;object-fit:contain}
+#overlay:has(.prefs){display:block;background:linear-gradient(90deg,#03071033,#030813a8);backdrop-filter:blur(5px)}
+.box.prefs{position:absolute;right:5.5%;top:11%;width:clamp(410px,40vw,760px);max-width:92vw;max-height:85vh;padding:1.6em 1.8em;background:radial-gradient(ellipse at 86% 0%,#263341,#111721 57%,#0b1019);box-shadow:0 20px 70px #0008;border:1px solid #ffffff24;border-radius:14px;font-size:clamp(15px,1.22vw,25px);animation:drop .23s ease-out;overflow:hidden;display:flex;flex-direction:column}
+@keyframes drop{from{opacity:0;transform:translateY(-13px)}}
+.prefs h2{font-size:1.55em;font-weight:350;margin:0 2em .7em 0;line-height:1.2}
+.prefs p{margin:0 0 1em;color:#bbcadc}
+.prefs .close{position:absolute;top:1em;right:1.2em;background:none;font-size:1.3em;padding:0 .4em}
+.prefs .items{display:block;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff50 transparent;padding:4px 8px 4px 4px}
+.prefs .items button{width:100%;display:flex;align-items:center;gap:1em;padding:.92em .8em;border-radius:3px;background:transparent;border-bottom:1px solid #ffffff18;line-height:1.35;scroll-margin:5px}
+.prefs .items button.focused{outline:2px solid #f4f8ff;outline-offset:-1px;background:#ffffff0b;box-shadow:0 0 6px #ffffff42}
+.prefs svg{width:1.36em;height:1.36em;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.prefs i,.prefs small{margin-left:auto;color:#c3cedb;font-style:normal}.prefs i{font-size:1.25em;line-height:1}
+@media(max-width:600px){.box.prefs{right:4%;padding:1.2em}.prefs .close{top:.68em}}
+#home{--unit:min(1vw,1.96vh);--tile:calc(5.52 * var(--unit));--big:calc(8.7 * var(--unit));--space:calc(.44 * var(--unit));--left:9vw;--top:11.65vh}
+#bar{top:3.15vh;left:4.85%;right:4.6%;gap:3.25vw;font-size:clamp(15px,calc(1.87 * var(--unit)),74px)}
+#bar button.chosen{font-weight:550}#bar button:first-child{margin-right:1vw}#bar time{font-weight:300;font-size:1em}
+#bar svg{width:.95em;height:.95em}#bar .avatar{font-size:.92em}
+#bar .focus{outline:2px solid white;outline-offset:5px;text-decoration:none;border-radius:6px}
+#rail{left:var(--left);top:var(--top);gap:var(--space);transform:translateX(calc(-1 * var(--slot,0) * (var(--tile) + var(--space))));transition:transform .32s cubic-bezier(.2,.68,.26,1)}
+.tile{width:var(--tile);height:var(--tile);border-radius:calc(.78 * var(--unit));transition:width .32s cubic-bezier(.2,.68,.26,1),height .32s cubic-bezier(.2,.68,.26,1),filter .22s}
+.tile.hot{width:var(--big);height:var(--big);border-radius:calc(1.3 * var(--unit));outline:1.5px solid #fff9;outline-offset:2px;box-shadow:0 0 0 2px #08080b,0 0 12px #fff2}
+.tile:not(.hot):hover{filter:brightness(1.24)}
+.tile[aria-label="Store"],.tile[aria-label="Game Library"]{background:linear-gradient(145deg,#22263799,#050812cc)!important}
+.tile svg{width:52%}
+#caption{left:calc(var(--left) + var(--big) + var(--space) * 2);top:calc(var(--top) + var(--tile) + 1vh);font-size:clamp(12px,calc(1.55 * var(--unit)),56px);pointer-events:none}
+#hero{left:var(--left);gap:2.1vh;bottom:16%}
+#hero img{width:calc(24 * var(--unit));height:15.5vh;object-position:0 65%}
+#hero small{font-weight:350;font-size:clamp(13px,calc(1.52 * var(--unit)),55px)}
+#actions{margin-top:3vh;gap:.85vw}
+#actions button{height:max(34px,calc(3.72 * var(--unit)));min-height:0;width:17.4vw;background:#ffffff1a;font-size:clamp(13px,calc(1.52 * var(--unit)),52px)}
+#actions .more{width:max(34px,calc(3.72 * var(--unit)));min-width:0}
+#progress{background:#090c1666;padding:1.2vw 1.5vw;right:5%}
+#hints{font-size:clamp(12px,1vw,32px);opacity:.7}
+#hints kbd{font-size:inherit}
+#shade{background:linear-gradient(180deg,#030611aa,transparent 40%,#05071230 54%,#050711ee),linear-gradient(90deg,#030612e6,transparent 68%)}
+#wall img{animation:fade .42s both}
+#overlay:has(.grid) .box{max-width:90vw;width:min(88vw,155vh);font-size:clamp(16px,1.4vw,48px)}
+.box .grid button:hover,.box .grid button.focused{background-color:#242737;outline:2px solid white;outline-offset:3px}
+#overlay:has(.prefs) .prefs{font-size:clamp(14px,1.2vw,43px);width:clamp(395px,40vw,1550px)}
+@media(max-aspect-ratio:6/5){
+ #home{--tile:8.5vw;--big:13vw;--space:1vw;--top:12vh;--left:7%}
+ #bar{font-size:clamp(15px,2.7vw,32px)}
+ #hero{max-width:65vw}#hero img{width:36vw}#hero small{max-width:56vw}
+ #progress span{font-size:1.65vw}#progress b{font-size:2.4vw}
+}
+@media(max-width:760px) and (min-height:501px){
+ #home{--tile:12vw;--big:17vw;--space:1.5vw;--left:8vw;--top:13vh}
+ #caption{left:8vw;top:calc(var(--top) + 20vw);font-size:14px;max-width:85vw}
+ #hero{bottom:26%;max-width:82vw;gap:1.4vh}#hero img{width:56vw;height:15vh}#hero small{max-width:78vw}
+ #progress{left:8vw;right:auto;bottom:10%;padding:10px 14px}#progress span{font-size:12px}#progress b{font-size:16px}
+ #actions{margin-top:1vh;gap:10px}#hints{bottom:2.5%}
+ #bar{gap:2.6vw}#bar time{font-size:12px}.tile{font-size:2vw}
+}
+@media(max-height:500px){
+ #home{--top:14vh;--tile:10.3vh;--big:16vh;--space:1.25vh}
+ #bar{font-size:14px;top:3%}#hero{bottom:14%;gap:1.2vh}#hero img{height:13vh}
+ #actions{margin-top:1vh}#actions button{height:29px;min-width:110px}#actions .more{min-width:29px;width:29px}
+ #progress{bottom:14%;left:auto;right:4%}#progress span{font-size:10px}#progress b{font-size:13px}
+ #hints{bottom:2%;font-size:10px}#hero small{font-size:11px}
+}
+@media(min-width:761px) and (max-height:650px){#bar{top:2.4%}}
+@media(prefers-reduced-motion:reduce){.arrive *{animation:none!important}}
+@media(min-aspect-ratio:3/2) and (min-height:450px){
+ #home{--top:11.65vh;--tile:5.52vw;--big:8.7vw;--space:.44vw}
+ #hero{bottom:16%;gap:2.1vh}#hero img{height:16vh;width:25vw}#actions{margin-top:3vh}
+ #bar{top:3.15vh;font-size:1.88vw}
+}
+@media(min-aspect-ratio:2/1){#home{--tile:10.3vh;--big:16vh;--space:1vh}}
+@media(max-aspect-ratio:6/5){#home{--left:11%}}
+@media(max-width:760px) and (min-height:501px){#home{--left:16%}}
+#overlay:has(.center){display:block;backdrop-filter:blur(8px);background:linear-gradient(#05070e44,#040710ef)}
+.center{position:absolute;inset:auto 0 0;height:65%;animation:lift .32s ease-out}
+.center h2{position:absolute;clip-path:inset(100%)}
+.center .items{display:flex;justify-content:center;align-items:center;gap:1.5vw;height:100%;padding-top:37vh}
+.center button{width:4.15vw;height:4.15vw;display:grid;place-items:center;border-radius:50%;transition:background .18s,transform .25s}
+.center button svg{width:51%;fill:none;stroke:white;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.center button.focused{background-color:#ffffff30;transform:scale(1.09);outline:1px solid #ffffffa6}
+.center .activity{background-position:center;background-size:cover;position:absolute;top:3vh;height:33vh;width:18vw;left:10%;border-radius:1vw;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:1.5vw;text-align:left;font-weight:500;font-size:1.28vw;gap:.45em}
+.center .activity small{font-weight:350;opacity:.85}
+.center .activity:nth-last-child(3){left:30.6%}.center .activity:nth-last-child(2){left:51.2%}.center .activity:last-child{left:71.8%}
+.center output{position:absolute;bottom:3.7vh;left:0;right:0;text-align:center;font-size:clamp(12px,1.15vw,44px)}
+@media(max-aspect-ratio:1/1){
+ .center{height:76%}.center .items{padding:53vh 6vw 6vh;flex-wrap:wrap;gap:1vw 5vw}
+ .center button{width:10vw;height:10vw}
+ .center .activity{width:40vw;left:8%;top:1vh;height:23vh;padding:3vw;font-size:3.6vw;border-radius:3vw}
+ .center .activity:nth-last-child(3),.center .activity:last-child{left:52%}
+ .center .activity:nth-last-child(2){left:8%}
+ .center .activity:nth-last-child(2),.center .activity:last-child{top:26vh}
+ .center output{bottom:1.4vh}
+}
+#home.arrive #rail,#home.arrive .tile{transition:none}
+#home.arrive .tile{transform-origin:top left;will-change:transform,opacity}
+@media(max-width:760px){body:not(.inside) main{--s:min(21vw,25vh)}section{gap:4.7vw}}
+#wall .ambient{position:absolute;inset:0;animation:fade .38s both;background:radial-gradient(ellipse at 74% 40%,var(--tone),transparent 72%),linear-gradient(155deg,#090b1d,#101934)}
+.ambient svg{position:absolute;width:40%;height:62%;top:24%;right:7%;opacity:.31;transform:rotate(-9deg)}
+.tile.app svg{width:64%;height:64%;filter:drop-shadow(0 3px 4px #0002)}
+.tile.app{display:grid;place-items:center}
+#home[data-focus="0"] .tile.hot,#home[data-focus="2"] .tile.hot{outline-color:#ffffff30;box-shadow:none}
+#home[data-focus="0"] #rail{opacity:.78}
+#bar button:focus-visible,#actions button:focus-visible{outline-offset:3px}
+.libraryLabel{display:flex;align-items:center;justify-content:space-between;margin:0 0 1.1em;color:#e3eaf7;font-size:clamp(13px,1.3vw,32px);gap:8px;min-height:1.6em}
+.libraryLabel small{color:#bac7db;white-space:nowrap}
+.box .grid button{transition:transform .2s,box-shadow .2s}
+.box .grid button.focused{transform:scale(1.025);box-shadow:0 5px 16px #0007}
+.box:has(.grid){background:linear-gradient(135deg,#172437f5,#080d19f7)}
+.box:has(.grid) h2{margin-bottom:.55em}
+@media(max-width:600px){.box:has(.grid){padding:20px 16px}.box:has(.grid) .items{gap:11px}}
+#wall{transform:scale(1.05);transform-origin:60% 48%}
+.still #wall{transform:none}
+#home:not(.arrive) .tile.hot{outline-color:#f8faff;box-shadow:0 0 0 2px #09101c,0 0 12px #ffffff38}
+#home:not(.arrive)[data-focus="0"] .tile.hot,#home:not(.arrive)[data-focus="2"] .tile.hot{outline-color:#ffffff30;box-shadow:none}
+ .bootGlow{position:fixed;inset:0;pointer-events:none;z-index:91;transform-origin:27% 12%;background:radial-gradient(ellipse 32% 42% at 27% 3%,#fff5debf,#ffdfba36 42%,transparent 100%),linear-gradient(124deg,transparent 11%,#f8e6d32e 29%,transparent 55%);opacity:0;mix-blend-mode:screen}
+#home #hero img{width:calc(var(--brand,22)*var(--unit));max-height:17vh;object-position:left center}
+#home:is([data-game="4"],[data-game="9"],[data-game="13"],[data-game="15"]) :is(#hero img,#intro img:last-child){filter:brightness(0) invert(1) drop-shadow(0 3px 7px #0008)}
+#home[data-game="2"] :is(#hero img,#intro img:last-child){filter:drop-shadow(0 0 7px #fffd) drop-shadow(0 0 18px #fffa)}
+#intro img:last-child{max-height:32vh;object-fit:contain;object-position:left}
+#home #hero img,#intro img:last-child{user-select:none}
+#home #bar button,#home #actions button{transition:background .16s,color .16s,box-shadow .16s}
+#home #actions button.focus{box-shadow:0 3px 18px #0005}
+#home #bar .avatar{background:radial-gradient(circle at 30% 20%,#85eaff,#4850db 61%,#210c62)}
+@media(max-aspect-ratio:6/5){#home #hero img{width:calc(var(--brand,22)*1.95vw)}}
+@media(max-width:760px) and (min-height:501px){#home #hero img{width:calc(var(--brand,22)*2.65vw)}#home #caption{line-height:1.2}}
+@media(max-height:500px){#home #hero img{height:13vh}}
+@media(min-aspect-ratio:2/1){#home #hero small{max-width:48vw}}
+@media(max-width:480px){#intro img:last-child{left:6%;width:40vw}}
+</style>
+<div id="home"><div id="wall"></div><div id="shade"></div><div id="bar"><button>Games</button><button>Media</button><button style="margin-left:auto" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.7"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button><button aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linejoin="round"><path d="M10 2h4l.6 2.7 2 .9 2.4-1.3 2.6 3.2-1.8 2.1.4 2.4 2.3 1.5-1.4 3.8-2.8-.2-1.6 1.6-.2 2.7-4.5.8-1.1-2.4-2.4-.7-2.3 1.3-3-3.1 1.3-2.5-.6-2.1-2.5-1.3 1-4.1 2.7-.1 1.7-1.8.2-2.5Z"/><circle cx="12" cy="12" r="3.7"/></svg></button><button class="avatar" aria-label="Profile">J</button><time></time></div><div id="rail"></div><div id="caption"></div><div id="hero"></div><button id="progress" aria-label="Trophy progress"></button><div id="hints"></div><div id="overlay"></div></div>
+<script>
+const titles=['Marvel’s Spider-Man 2','Grand Theft Auto VI','Ghost of Tsushima','God of War Ragnarök','Horizon Forbidden West','Ratchet & Clank: Rift Apart','Elden Ring','Helldivers 2','The Last of Us Part I','Horizon Zero Dawn Remastered','Marvel’s Spider-Man Remastered','God of War','Uncharted: Legacy of Thieves Collection','Fortnite','Minecraft','Call of Duty: Warzone']
+const genres=['Action adventure','Open world','Samurai adventure','Action adventure','Open-world RPG','Platform adventure','Action RPG','Co-op shooter','Survival adventure','Open-world RPG','Action adventure','Action adventure','Cinematic adventure','Battle royale','Sandbox','Battle royale']
+const media=['YouTube','Netflix','Spotify','Disney+','Prime Video']
+const list=[0,1,13,14,15,2,3,4,5,6,7,8,9,10,11,12]
+let home=false,tab=0,pos=0,row=1,topPos=0,panel='',cursor=0,options=[],device='',lastGame=0,reduced=false,theme='Automatic'
+const rail=$('#rail'),overlay=$('#overlay'),bar=all('#bar button')
+$('footer').insertAdjacentHTML('afterbegin','<span id="padHint"></span>')
+function hints(){
+let [yes,no,menu]=device==='PS'?['✕','◯','Options']:device==='Xbox'?['A','B','☰']:['Enter','Esc','M']
+$('#padHint').textContent='D-pad  Move    ·    '+yes+'  Select    ·    '+(device==='PS'?'L1 / R1':'LB / RB')+'  Switch'
+document.body.classList.toggle('pad',!!device)
+$('#hints').innerHTML=[['ok',yes,'Select'],['back',no,'Back'],['menu',menu,'Control Center']].map(([a,b,c])=>'<button data-action="'+a+'"><kbd>'+b+'</kbd> '+c+'</button>').join('')
+}
+let booting=false,bootClip='art/ps5-startup.mp4',bootFrame
+const bootPicker=document.createElement('input')
+bootPicker.type='file';bootPicker.accept='video/mp4,video/webm'
+bootPicker.onchange=()=>{
+ if(!bootPicker.files[0])return
+ if(bootClip)URL.revokeObjectURL(bootClip)
+ bootClip=URL.createObjectURL(bootPicker.files[0]);closePanel();startBoot()
+}
+let arrival=[]
+function stopArrival(){
+ if(!arrival.length)return
+ const old=arrival;arrival=[];$('.bootGlow')?.remove()
+ old.forEach(a=>a.cancel())
+ $('.leaving')?.remove()
+ $('#home').classList.remove('arrive')
+}
+function endBoot(){
+ if(!booting)return
+ booting=false;cancelAnimationFrame(bootFrame);if(bootAudio){bootAudio.pause();URL.revokeObjectURL(bootAudio.src);bootAudio=null}
+ stopArrival()
+ const el=$('#startup')
+ el.querySelector('video')?.pause()
+ el.style.pointerEvents='none'
+ el.removeAttribute('id')
+ el.className='leaving'
+ fx('open');const homeScreen=$('#home')
+ homeScreen.classList.add('arrive')
+ const tiles=all('.tile')
+ for(const n of [homeScreen,$('#caption'),$('#hero'),$('#progress'),...tiles])n.getAnimations().forEach(a=>a.cancel())
+ const run=(node,frames,duration,delay=0,easing='linear')=>{
+  const anim=node.animate(frames,{duration,delay,easing,fill:'both'})
+  arrival.push(anim)
+  return anim
+ }
+ // Timings measured from the first wallpaper frame at 14.93s.
+ // PS5_Online Loader.scss: 200 ms base, 40 ms per tile, 5% background push.
+ const beat=200,stagger=beat/5
+ run($('#wall'),[{transform:'scale(1)'},{transform:'scale(1.05)'}],beat*3,0,'cubic-bezier(.65,0,.35,1)')
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!reduced){
+ const glow=document.createElement('div')
+ glow.className='bootGlow'
+ glow.setAttribute('aria-hidden','true')
+ document.body.append(glow)
+ const pulse=run(glow,[{opacity:0,transform:'scale(.64)'},{offset:.33,opacity:.83,transform:'scale(1)'},{opacity:0,transform:'scale(1.46)'}],740,0,'ease-out')
+ pulse.onfinish=()=>glow.remove()
+ }
+ const fade=run(el,[1,.91,.72,.49,.30,.15,.06,.02,0].map(opacity=>({opacity})),400)
+ fade.onfinish=()=>el.remove()
+ const boxes=tiles.map(t=>t.getBoundingClientRect())
+ const hot=boxes[pos],small=boxes[pos===0?1:0]
+ const pitch=small.width+parseFloat(getComputedStyle(rail).gap)
+ const delta=hot.width-small.width
+ // Time, left edge of third tile in a 960px frame, top, tile scale.
+ const track=[[120,630,101,.08],[180,570,98,.21],[250,484,95,.40],[300,387,92,.53],[350,316,88,.68],[400,265,86,.78],[450,231,84,.85],[500,205,81,.94],[550,190,81,.98],[600,183,81,.99],[650,172,81,1],[700,168,81,1],[800,163,81,1],[900,161,81,1],[1000,161,81,1]]
+ tiles.forEach((tile,j)=>{
+  const b=boxes[j],k=j-pos
+  const order=Math.max(0,Math.min(9,k+1))
+  const frames=track.map(([ms,left,top,s])=>{
+   const reveal=Math.max(0,Math.min(1,(ms-95-order*stagger)/beat))
+   const ease=reveal*reveal*(3-2*reveal)
+   const x=hot.left+pitch+(left-161)/960*innerWidth+(k-1)*pitch*s+small.width*.30*(1-ease)
+   const y=hot.top+delta*.55+(top-81)/540*innerHeight
+   return {offset:ms/1280,transform:'translate3d('+(x-b.left)+'px,'+(y-b.top)+'px,0) scale('+(small.width*s/b.width)+')',opacity:ease,outlineColor:'transparent',boxShadow:'none'}
+  })
+  frames.unshift({...frames[0],offset:0,opacity:0})
+  frames[frames.length-1].easing='cubic-bezier(.18,.75,.22,1)'
+  frames.push({offset:1,transform:'translate3d(0,0,0) scale(1)',opacity:1,outlineColor:getComputedStyle(tile).outlineColor,boxShadow:getComputedStyle(tile).boxShadow})
+  run(tile,frames,1280)
+ })
+ const appear=(selector,delay,duration,dy=0)=>run($(selector),[{opacity:0,transform:'translateY('+dy+'px)'},{opacity:1,transform:'translateY(0)'}],duration,delay,'cubic-bezier(.22,.65,.32,1)')
+ appear('#bar',1000,350)
+ appear('#caption',1300,245,5)
+ appear('#hero',1430,beat*1.65,7)
+ appear('#progress',1550,210)
+ const last=appear('#hints',1600,230)
+ last.onfinish=stopArrival;syncMusic()
+}
+function startBoot(){
+ queueMicrotask(syncMusic)
+ if(booting||reduced)return
+ booting=true
+ const el=document.createElement('button')
+ el.id='startup';el.ariaLabel='Skip startup';el.onclick=endBoot
+ document.body.append(el)
+ if(bootClip){
+ const v=document.createElement('video');v.playsInline=true;v.muted=quiet;v.src=bootClip;el.append(v)
+ if(!quiet&&bootClip==='art/ps5-startup.mp4'&&customTracks.has(-1)){
+ v.muted=true
+ bootAudio=new Audio(URL.createObjectURL(customTracks.get(-1)))
+ v.onplaying=()=>{if(bootAudio){bootAudio.currentTime=v.currentTime;bootAudio.play().catch(()=>{})}}
+ }
+ v.onended=endBoot;v.onerror=()=>{endBoot();show('Video unavailable',['Back'],'Choose an MP4 or WebM supported by this browser.')}
+ v.play().catch(()=>{if(v.isConnected){v.muted=true;v.play().catch(endBoot)}})
+ return
+ }
+ const c=document.createElement('canvas'),g=c.getContext('2d')
+ el.append(c)
+ const w=c.width=Math.min(1920,innerWidth),h=c.height=Math.round(w*innerHeight/innerWidth)
+ const stars=Array.from({length:1200},()=>[Math.random()*6.283,Math.random(),Math.random(),Math.random()])
+ const start=performance.now()
+ function frame(t){
+ const s=(t-start)/1000
+ if(s>=4.8)return endBoot()
+ const x=w*.5,y=h*.49
+ const bg=g.createRadialGradient(x,y,0,x,y,w*.68)
+ bg.addColorStop(0,'#1d426c');bg.addColorStop(.38,'#0a1c39');bg.addColorStop(1,'#01030a')
+ g.fillStyle=bg;g.fillRect(0,0,w,h)
+ g.globalCompositeOperation='lighter'
+ for(const [angle,d,z,b] of stars){
+ const r=(.04+d*d*.7)*w*(.35+Math.min(1,s*.6)+Math.max(0,s-3)**3*.8)
+ const a=angle+.13*s+z*.3
+ const px=x+r*Math.cos(a),py=y+r*.61*Math.sin(a)
+ const size=(.35+z**6*3)*w/1400
+ g.globalAlpha=(.4+.3*Math.sin(b*50+s*2))*Math.min(1,s*2)
+ g.fillStyle=b>.65?'#ffe5ab':'#b4ddff'
+ g.beginPath();g.arc(px,py,size,0,Math.PI*2);g.fill()
+ }
+ g.globalCompositeOperation='source-over'
+ g.globalAlpha=Math.max(0,Math.min(1,(s-.6)*1.25,4.35-s))
+ g.fillStyle='white';g.textAlign='center';g.textBaseline='middle'
+ g.font='300 '+Math.min(w*.1,h*.14)+'px Segoe UI, sans-serif'
+ g.fillText('PS5',x,y)
+ g.globalAlpha=1
+ el.style.opacity=Math.max(0,Math.min(1,(4.8-s)*1.6))
+ bootFrame=requestAnimationFrame(frame)
+ }
+ bootFrame=requestAnimationFrame(frame)
+}
+
+function openHome(){document.activeElement.blur();home=true;document.body.classList.add('inside');$('main').inert=$('footer').inert=$('header').inert=true;switchTab(0);startBoot()}
+function exitHome(){stopArrival();closePanel();home=false;document.body.classList.remove('inside');$('main').inert=$('footer').inert=$('header').inert=false;confirmed=false;render()}
+let choice=0
+const descriptions=['Two Spider-Men. One New York.','A dangerous ride through the streets of Leonida.','Defend Tsushima as the Ghost.','Journey through the Nine Realms.','Explore the wilds of the Forbidden West.','Jump between dimensions with Ratchet and Rivet.','Rise, Tarnished, and explore the Lands Between.','Join the fight for Super Earth.','Cross a shattered America with Joel and Ellie.','Discover the origins of a world ruled by machines.','Swing through New York as Peter Parker.','A father and son venture into the Norse wilds.','Follow two treasure hunts across the globe.','Drop in solo or team up with friends.','Build, explore and survive in your own world.','Squad up and fight to be the last team standing.']
+function hubAction(n){
+ if(!n)return details()
+ let id=recent[pos-1]
+ if(n===1)return show('Options',['Game Information','Trophies','Choose background music',...(customTracks.has(id)?['Remove background music']:[]),'Game Library','Back'])
+ trophies(id)
+}
+let recent=list.slice(0,9)
+try{
+ let saved=JSON.parse(localStorage.getItem('mock.recent'))
+ if(Array.isArray(saved)&&saved.length===9&&new Set(saved).size===9&&saved.every(i=>list.includes(i)))recent=saved
+}catch{}
+function appMark(i){
+ const shapes=[
+ '<rect x="3" y="12" width="58" height="40" rx="11" fill="white"/><path d="M27 22L44 32L27 42Z" fill="#db1823"/>',
+ '<path fill="#ba0018" d="M17 7h10v49l-10 2zm20 0h10v51l-10-2z"/><path fill="#fc122a" d="M17 7h10l20 51-11-2z"/>',
+ '<circle cx="32" cy="32" r="29" fill="#32e172"/><path d="M12 24Q34 16 53 26M15 34Q33 27 49 36M17 43Q33 38 46 45" stroke="#092218" stroke-width="4" stroke-linecap="round" fill="none"/>',
+ '<path d="M4 28Q26 2 57 23" stroke="#67dfff" stroke-width="3" fill="none"/><path d="M43 32h18m-9-9v18" stroke="white" stroke-width="4"/><text x="7" y="50" font-size="37" font-family="Georgia" font-style="italic" fill="white">D</text>',
+ '<path d="M26 14L47 28L26 40Z" fill="white"/><path d="M7 43Q27 59 56 44M47 43L57 42L54 51" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"/>']
+ return '<svg viewBox="0 0 64 64" aria-hidden="true">'+shapes[i]+'</svg>'
+}
+let backdropRevision=0,backdropTimer,backdropCleanup
+// Adapted from the delayed focus update in PS5_Web_UI DashboardScreen.jsx.
+function backdrop(wall,key,id){
+ const revision=++backdropRevision
+ clearTimeout(backdropTimer)
+ const delay=wall.childElementCount&&!reduced&&!booting?260:0
+ const reveal=()=>{
+  if(revision!==backdropRevision||wall.dataset.key!==key)return
+  if(wall.lastChild?.dataset.scene===key)return
+  const layer=id==null?document.createElement('div'):new Image()
+  layer.dataset.scene=key
+  const commit=()=>{
+   if(revision!==backdropRevision)return
+   clearTimeout(backdropCleanup)
+   while(wall.childElementCount>1)wall.firstChild.remove()
+   wall.append(layer)
+   backdropCleanup=setTimeout(()=>{if(layer.isConnected&&layer.previousSibling)layer.previousSibling.remove()},reduced?0:460)
+  }
+  if(id==null){
+   layer.className='ambient'
+   layer.style.setProperty('--tone',tab?['#c51a37','#891029','#127953','#3046b6','#127dac'][pos]:'#1852a9')
+   layer.innerHTML=tab?appMark(pos):$('.hot').innerHTML
+   commit()
+  }else{
+   layer.alt=''
+   layer.style.objectPosition=id===0?'70% center':'center'
+   layer.onload=commit
+   layer.src='art/'+id+'h.jpg'
+  }
+ }
+ if(delay)backdropTimer=setTimeout(reveal,delay)
+ else reveal()
+ return delay
+}
+function switchTab(n){
+ tab=n;topPos=n;pos=n?0:lastGame;row=1
+ rail.innerHTML=(n?media:['Store',...recent,'Game Library']).map((v,j)=>'<button class="tile" aria-label="'+(typeof v==='number'?titles[v]:v)+'" style="background:'+(typeof v==='number'?'center/cover url(art/'+v+'.jpg)':(n?['#be1321','#141418','#087941','#173383','#126394'][j]:j?'#32384b':'#087bdb'))+'">'+(typeof v==='number'?'':v)+'</button>').join('')
+ if(!n){
+ pos++
+ rail.firstChild.innerHTML='<svg viewBox="0 0 64 64"><path d="M10 20H54L58 57H6Z" fill="#61bbef"/><path d="M21 21V15a11 11 0 0 1 22 0v6" stroke="white" fill="none" stroke-width="4"/><g stroke="#fff" fill="none" stroke-width="2.5"><path d="M16 40l6-10 6 10ZM17 45l8 8m0-8-8 8"/><circle cx="39" cy="35" r="5"/><rect x="34" y="44" width="10" height="10"/></g></svg>'
+ rail.lastChild.innerHTML='<svg viewBox="0 0 40 40" fill="white"><path d="M2 3h8v8H2zm11 0h8v8h-8zm11 0h8v8h-8zM2 14h8v8H2zm11 0h8v6h-8zM2 25h8v8H2zm15-2h15q5 1 6 13-1 5-9-3h-8q-8 8-9 3 1-12 5-13"/></svg>'
+ }
+ if(n)all('.tile').forEach((el,j)=>{el.classList.add('app');el.innerHTML=appMark(j)})
+ all('.tile').forEach((el,j)=>el.onclick=()=>{if(j===pos)details();else{pos=j;row=1;paint()}})
+ paint()
+}
+function paint(){
+ queueMicrotask(syncMusic)
+ $('#home').dataset.focus=row
+ let tiles=all('.tile'),id=tab?null:recent[pos-1],title=tiles[pos].ariaLabel
+ if(id!=null)lastGame=pos-1
+ tiles.forEach((b,j)=>b.classList.toggle('hot',pos===j))
+ bar.forEach((b,j)=>b.className=(j===4?'avatar ':'')+(j===tab?'chosen ':'')+(row===0&&j===topPos?'focus':''))
+ rail.style.setProperty('--slot',pos)
+ $('#caption').textContent=title
+ if(id!=null)$('#caption').dataset.platform=id===11?'PS4':'PS5'
+ else delete $('#caption').dataset.platform
+ if(row!==2)choice=0
+ let wall=$('#wall'),key=tab?'media'+pos:title
+ if(wall.dataset.key!==key){
+ $('#caption').getAnimations().forEach(a=>a.cancel());if(!reduced)$('#caption').animate([{opacity:0},{opacity:1}],{duration:270})
+ wall.dataset.key=key
+ const settleDelay=backdrop(wall,key,id)
+ $('#home').dataset.game=id??'none'
+ $('#home').style.setProperty('--brand',[21,15,23,22,22,22,24,21,17,22,19,21,24,17,24,20][id]+'')
+ $('#hero').innerHTML=(id!=null?'<img alt="" src="art/'+id+'l.png">':'<strong>'+title+'</strong>')+'<small>'+(id!=null?descriptions[id]:tab?'Media app':'Explore the collection')+'</small><div id="actions"><button>'+(id!=null?'Play Game':tab?'View App':'Browse')+'</button>'+(id!=null?'<button class="more" aria-label="Options">•••</button>':'')+'</div>'
+ $('#progress').innerHTML=id==null?'':'<svg viewBox="0 0 48 48" fill="none" stroke="#f4f4f9" stroke-width="2.4"><path d="M12 5h24v10c0 20-24 20-24 0zM12 9H4q0 15 11 15M36 9h8q0 15-11 15M24 30v9M15 42h18M19 39h10"/></svg><span>Progress<b>0%</b></span><span>Earned<b>0</b></span>'
+ stats(id);$('#progress').onclick=()=>hubAction(2)
+ all('#actions button').forEach((el,j)=>el.onclick=()=>hubAction(j))
+ for(const el of [$('#hero'),$('#progress')]){
+   el.getAnimations().forEach(a=>a.cancel())
+   if(!reduced)el.animate([{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:310,delay:settleDelay,fill:'backwards',easing:'cubic-bezier(.2,.7,.25,1)'})
+  }
+ }
+ all('#actions button,#progress').forEach((el,j)=>el.classList.toggle('focus',row===2&&choice===j))
+}
+const awards=['Neighborhood Watch','Southbound','Wind Rider','Across the Realms','Into the West','Rift Runner','First Grace','Drop Zone','Outside the Walls','The Hunt Begins','Above the City','The Long Road','Buried Secrets','Last Squad','First Shelter','Deployment']
+const grades=['Platinum','Gold','Silver','Bronze']
+function cup(i){
+ const color=['#91daff','#f2bf57','#c5cad6','#df956c'][i]
+ return '<svg aria-label="'+grades[i]+'" viewBox="0 0 32 34" style="color:'+color+'"><path fill="none" stroke="currentColor" stroke-width="2.3" d="M9 6H2Q2 17 12 17M23 6H30Q30 17 20 17"/><path fill="currentColor" d="M7 3H25Q25 19 18 21V26L23 29V31H9V29L14 26V21Q7 19 7 3"/><path fill="#fff" opacity=".45" d="M9 5H15L15 19Q10 17 9 5"/><path opacity=".24" d="M19 4H24Q24 16 18 19Z"/></svg>'
+}
+function medals(n){return '<div class="medals">'+grades.map((g,i)=>'<em title="'+g+'">'+cup(i)+(i===3?n:0)+'</em>').join('')+'</div>'}
+let trophyView=null
+function trophies(id=null,fromProfile=false,index=0,detail=-1){
+ const overview=id===null,n=overview?played.size:Number(played.has(id))
+ const names=['Complete Collection','All Challenges',awards[id],'First Launch']
+ const desc=['Earn every other trophy.','Complete all challenges in the game.','Complete the opening mission.','Open the game title screen.']
+ trophyView={id,fromProfile,index,detail}
+ const rows=overview?list.map(i=>'<img src="art/'+i+'.jpg" alt=""><span>'+titles[i]+'<small>'+Number(played.has(i))+' / 4 earned</small></span>'+medals(Number(played.has(i)))):names.map((name,i)=>cup(i)+'<span>'+name+'<small>'+desc[i]+'</small></span><strong>'+grades[i]+'<small>'+(i===3&&n?'Earned':'Locked')+'</small></strong>')
+ show('Trophies',detail>=0?['Back']:rows.map((_,i)=>'trophy-'+i))
+ const box=$('.box')
+ box.classList.add('awards')
+ $('.close').onclick=panelBack
+ $('.close').textContent='←'
+ $('.close').ariaLabel='Back'
+ $('.items').insertAdjacentHTML('beforebegin','<div class="record summary">'+(overview?'':'<img src="art/'+id+'.jpg" alt="">')+'<span>'+(overview?'Joe · Local profile':titles[id])+'<small>'+n+' / '+(overview?64:4)+' earned · '+Math.floor(100*n/(overview?64:4))+'%</small><progress max="'+(overview?64:4)+'" value="'+n+'"></progress></span>'+medals(n)+'</div>')
+ if(detail>=0)$('.items').insertAdjacentHTML('beforebegin','<div class="record detail">'+rows[detail]+'</div>')
+ else all('.items button').forEach((el,j)=>{el.className='record';el.innerHTML=rows[j]})
+ cursor=detail>=0?0:index;highlight()
+}
+const played=new Set()
+try{JSON.parse(localStorage.getItem('mock.launches')||'[]').forEach(id=>played.add(id))}catch{}
+function stats(id){
+ if(id==null)return
+ let n=played.has(id)?1:0
+ $('#progress').innerHTML=medals(n)+'<div class="tlabel">Trophies <small>'+n+' / 4</small></div><progress max="4" value="'+n+'"></progress>'
+}
+function sunset(){
+ let seed=812,r=()=>((seed=seed*16807%2147483647)/2147483647)
+ let blocks=''
+ for(let i=0;i<2;i++)for(let x=0;x<1660;){
+ let w=30+r()*80,h=50+r()*240*(.4+Math.abs(x-800)/800)-i*50,y=730-h
+ blocks+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="400" fill="'+(i?'#08091c':'#352049')+'"/>'
+ for(let k=0;k<h/16;k++)if(r()>.65)blocks+='<path d="M'+(x+6)+' '+(y+8+k*14)+'h'+(w-12)+'" stroke="'+(r()>.5?'#ff8b87':'#64c7e4')+'" opacity=".53" stroke-width="3" stroke-dasharray="6 7"/>'
+ x+=w-1}
+ let leaves=''
+ for(let j=0;j<11;j++)leaves+='<path transform="rotate('+(j*32)+')" d="M0 0 Q98 -86 198 25 Q138 -9 110 0 L98 -12 L102 0 L65 -5 L58 -17 L58 -5Z"/>'
+ return '<div class="night"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fff5c3"/><stop offset="1" stop-color="#ff647f"/></linearGradient><g id="tree" fill="#060715"><path d="M-25 700Q40 360 0 0Q72 330 18 700Z"/>'+leaves+'</g></defs>'+repeat(120,()=>'<circle cx="'+r()*1600+'" cy="'+r()*450+'" r="'+r()*1.8+'" fill="white"/>')+'<circle cx="800" cy="500" r="205" fill="url(#sun)"/>'+repeat(12,i=>'<path d="M590 '+(469+i*17)+'h420" stroke="#dc587f" stroke-width="'+(i+.5)+'"/>')+blocks+'<path d="M0 725H1600V900H0Z" fill="#08091c"/><use href="#tree" transform="translate(270 247) rotate(9)"/><use href="#tree" transform="translate(1280 370) scale(.72) rotate(-8)"/><use href="#tree" transform="translate(1450 150) scale(1.2)"/></svg></div>'
+}
+const bundled='art/gta-intro.mp4'
+let clipURL=bundled,timer
+const picker=document.createElement('input')
+picker.type='file';picker.accept='video/mp4,video/webm,video/quicktime'
+picker.onchange=()=>{
+ if(!picker.files.length)return
+ if(clipURL.startsWith("blob:"))URL.revokeObjectURL(clipURL)
+ clipURL=URL.createObjectURL(picker.files[0]);refreshPrefs()
+}
+
+function intro(id,skip=false){
+ if(id===1&&clipURL&&!skip){
+ panel='Launch';syncMusic()
+ overlay.innerHTML='<div id="launch"><video playsinline></video></div>'
+ let v=$('#launch video')
+ v.muted=quiet;v.src=clipURL
+ const next=()=>{if(v.isConnected)intro(1,true)}
+ v.onended=next;v.onerror=next;v.onclick=()=>{if(!v.controls)next()}
+ v.play().catch(()=>{if(v.isConnected){v.controls=true;v.onerror=next;if(v.error)next()}})
+ return
+ }
+ panel='Launch';syncMusic()
+ const finish=()=>{
+ clearInterval(timer)
+ if(notices&&!played.has(id)){fx('trophy');
+ const toast=document.createElement('div')
+ toast.style.cssText='position:fixed;right:4%;top:6%;padding:18px 26px;background:#141a26ee;color:white;border-radius:12px;animation:drop .25s;pointer-events:none;z-index:20'
+ toast.innerHTML='<div class="record" style="border:0;padding:0">'+cup(3)+'<span>First Launch<small>Trophy earned · '+titles[id]+'</small></span></div>'
+ document.body.append(toast);setTimeout(()=>toast.remove(),3000)
+ }
+ played.add(id);stats(id)
+ try{localStorage.setItem('mock.launches',JSON.stringify([...played]))}catch{}
+ overlay.innerHTML='<button id="intro" aria-label="Close title screen"><img class="'+(id===1?'':'cover')+'" src="art/'+id+'h.jpg" alt="'+titles[id]+'">'+('<img src="art/'+id+'l.png" alt="">')+'</button>'
+ $('#intro').onclick=closePanel
+ }
+ overlay.innerHTML='<div id="launch">'+(id===1?sunset():'')+'<div class="meter">Loading <b>0%</b><div><i></i></div></div>'+(id===1&&!reduced?'<div class="splash"><b>VI</b></div>':'')+'</div>'
+ const start=performance.now(),delay=id===1&&!reduced?2600:0
+ timer=setInterval(()=>{
+ let t=Math.max(0,performance.now()-start-delay)/(reduced?650:id===1?5900:1450)
+ let n=Math.min(100,Math.floor(t*100+4*Math.sin(t*4*Math.PI)))
+ $('.meter b').textContent=n+'%';$('.meter i').style.width=n+'%'
+ if(t>1.08)finish()
+ },80)
+ $('#launch').onclick=finish
+}
+function details(info=false){
+ let id=recent[pos-1]
+ if(id!=null&&!tab&&!info)return intro(id)
+ if(tab)return show(media[pos],['Back'],'Media preview only. Streaming is unavailable.')
+ if(id==null)return show(pos?'Game Library':'PlayStation Store')
+ show(titles[id],['Game Library','Back'],genres[id]+' · '+(id===11?'PS4':'PS5')+'<br>Preview only. This mock console cannot launch games.')
+}
+let optionParent=false
+function panelBack(){
+ if(panel==='Trophies'&&trophyView){
+  const {id,fromProfile,index,detail}=trophyView
+  if(detail>=0)return trophies(id,fromProfile,detail)
+  if(fromProfile&&id!==null)return trophies(null,true,list.indexOf(id))
+  if(fromProfile)return topAction(4)
+ }
+ if(panel==='Settings')return prefBack()
+ if(optionParent){optionParent=false;return hubAction(1)}
+ closePanel()
+}
+function closePanel(){queueMicrotask(syncMusic);optionParent=false;clearInterval(timer);overlay.replaceChildren();panel='';cursor=0}
+function show(name,items=[],desc=''){
+ panel=name;cursor=0;options=items
+ overlay.innerHTML='<div class="box"><button class="close" aria-label="Close">✕</button><h2>'+name+'</h2>'+(desc?'<p>'+desc+'</p>':'')+(name==='Search'?'<input placeholder="Search games" aria-label="Search games">':'')+'<div class="items '+(!items.length?'grid':'')+'"></div></div>'
+ $('.close').onclick=closePanel
+ let input=$('.box input')
+ if(input){input.oninput=()=>{cursor=0;fill(input.value)};input.focus()}
+ fill('')
+}
+function fill(query){
+ if($('.grid')){
+ const normalize=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'')
+ options=list.filter(i=>normalize(titles[i]+' '+['spiderman2','gta6','got','gowr','hfw','riftapart','er','hd2','tlou','hzd','spiderman','gow','uncharted','fortnite','minecraft','cod'][i]).includes(normalize(query)))
+ if(!$('.libraryLabel'))$('.grid').insertAdjacentHTML('beforebegin','<div class="libraryLabel" aria-live="polite"></div>')
+ }
+ $('.items').innerHTML=options.map((v,j)=>typeof v==='number'?'<button aria-label="'+titles[v]+'" style="background-image:url(art/'+v+'.jpg)"></button>':'<button>'+v+'</button>').join('')||'No games found'
+ all('.items button').forEach((el,j)=>{el.onclick=()=>{cursor=j;activate()};el.onpointermove=()=>{if(cursor!==j){cursor=j;highlight();fx("move")}}});highlight()
+}
+function highlight(){
+ queueMicrotask(syncMusic)
+ if($('.libraryLabel'))$('.libraryLabel').innerHTML='<span>'+(titles[options[cursor]]||'')+'</span><small>'+options.length+' game'+(options.length===1?'':'s')+'</small>'
+ if($('.center output'))$('.center output').textContent=typeof options[cursor]==='number'?'View Game':options[cursor];all('.items button').forEach((b,j)=>{b.classList.toggle('focused',cursor===j);if(cursor===j&&!$('.center'))b.scrollIntoView({block:'nearest'})})}
+document.addEventListener('fullscreenchange',()=>{if(panel==='Settings')refreshPrefs()})
+document.addEventListener('fullscreenerror',()=>{if(panel==='Settings')show('Fullscreen unavailable',['Back'],'Open this file in a browser window that allows fullscreen.')})
+let category='',returnIndex=0,quiet=false
+const paths=[
+'M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6',
+'M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+'M10 4a2 2 0 1 0 4 0 2 2 0 1 0-4 0M3 8l9 2 9-2M12 10v5l-5 7m5-7 5 7',
+'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+'M5 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M1 21a8 7 0 0 1 16 0M16 5q6 3 0 7m1 3q5 1 5 6',
+'M4 10h16v12H4zM7 10V7a5 5 0 1 1 10 0v3M12 15v2',
+'M5 3h14v18H5zM9 3v18m6-4h1',
+'M3 14l3-10h12l3 10v6H3zM3 14h18m-5 3h2',
+'M2 9h4l6-5v16l-6-5H2zM16 9q3 3 0 6m3-10q6 7 0 14',
+'M2 4h20v14H2zM8 21h8',
+'M7 6h10q4 0 5 11 0 5-6-1H8q-6 6-6 1Q3 6 7 6zM6 11h4m-2-2v4m7-1h.5m2-2h.5',
+'M3 4h18v16H3zM10 8l6 4-6 4z',
+'M3 7l9-4 9 4v11l-9 4-9-4zM3 7l9 4 9-4m-9 4v11',
+'M19 9a7 7 0 0 0-14 0v5l-2 3h18l-2-3zM10 20q2 3 4 0'
+]
+const cats=['User’s Guide','Accessibility','Network','Users and Accounts','Family and Parental Controls','System','Storage','Sound','Screen and Video','Accessories','Startup Videos','Saved Data and Game/App Settings','Notifications']
+let notices=true
+function settings(section='',at=0){
+ category=section
+ const full=document.fullscreenElement?'Exit fullscreen':'Fullscreen'
+ const motion='Reduced motion · '+(reduced?'On':'Off')
+ const groups=[
+ ['Navigate with the D-pad or arrow keys. Press Cross, A or Enter to select. Circle, B or Esc takes you back.'],
+ ['Display preferences',motion],
+ ['Offline · Games and artwork are stored locally.'],
+ ['Joe · Local profile','Trophies','Return to console select'],
+ ['Local preview only. No account restrictions are applied.'],
+ ['Console preferences','Startup Videos','Return to console select'],
+ ['16 games · Local artwork and startup videos','Game Library'],
+ ['Music previews play when you highlight a game. Add local tracks from each game’s Options menu.','Sound effects · '+(fxLevel?fxLevel+'%':'Off'),'Game music · '+(musicLevel?musicLevel+'%':'Off'),'Mute videos · '+(quiet?'On':'Off')],
+ [innerWidth+' × '+innerHeight+' pixels',full,motion],
+ [lastInput||'Keyboard and mouse','Controller prompts · '+theme],
+ ['Custom videos reset on reload.','Choose PS5 startup video','Choose startup audio',...(customTracks.has(-1)?['Remove startup audio']:[]),...(bootClip?['Use particle startup']:[]),...(bootClip!=='art/ps5-startup.mp4'?['Restore PS5 video']:[]),clipURL?'Replace GTA VI video':'Choose GTA VI video',...(clipURL!==bundled?['Restore bundled intro']:[]),...(clipURL?['Disable intro']:[])],
+ [played.size+' of 16 games opened · Saved in this browser','Game Library'],
+ ['Console notifications','Trophy notifications · '+(notices?'On':'Off')]
+ ]
+ let group=groups[cats.indexOf(section)]
+ show('Settings',group?[...group.slice(1),'Back']:cats)
+ let box=$('.box')
+ box.classList.add('prefs')
+ $('.close').textContent=section?'←':'×'
+ $('.close').onclick=prefBack
+ $('.close').ariaLabel=section?'Back':'Close'
+ $('.prefs h2').textContent=section||'Settings'
+ if(group)$('.prefs h2').insertAdjacentHTML('afterend','<p>'+group[0]+'</p>')
+ all('.prefs .items button').forEach((el,j)=>{
+ let i=group?cats.indexOf(section)+1:j+1
+ let label=el.textContent.split(' · ')
+ if(!group&&j===0)label[0]='User’s Guide, Health and Safety, and Other Information'
+ el.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(options[j]==='Back'?'M20 12H4m7-7-7 7 7 7':paths[i])+'"/></svg><span>'+label[0]+'</span>'+(label[1]?'<small>'+label[1]+'</small>':!group&&j?'<i>›</i>':'')
+ el.onpointermove=()=>{if(cursor!==j){cursor=j;highlight();fx("move")}}
+ })
+ cursor=Math.min(at,options.length-1);highlight()
+}
+function prefBack(){if(category)settings('',returnIndex);else closePanel()}
+function refreshPrefs(){settings(category,cursor)}
+function activate(){
+ let v=options[cursor];if(v==null)return
+ if(panel==='Trophies'&&trophyView){
+  const {id,fromProfile,detail}=trophyView
+  if(detail>=0)return panelBack()
+  return id===null?trophies(list[cursor],true):trophies(id,fromProfile,cursor,cursor)
+ }
+ if(typeof v==='number'){recent=[v,...recent.filter(id=>id!==v)].slice(0,9);try{localStorage.setItem('mock.recent',JSON.stringify(recent))}catch{}lastGame=0;closePanel();switchTab(0);return}
+ if(panel==='Settings'){
+ if(v==='Back')return prefBack()
+ if(cats.includes(v)){returnIndex=cats.indexOf(v);return settings(v)}
+ if(v.startsWith('Sound effects'))return updateVolume(20)
+ if(v.startsWith('Game music'))return setMusic(musicLevel===100?-100:20)
+ if(v.startsWith('Mute videos')){fx('confirm');quiet=!quiet;return refreshPrefs()}
+ if(v.startsWith('Trophy notifications')){notices=!notices;return refreshPrefs()}
+ }
+ if(v.startsWith('Controller prompts')){theme=theme==='Automatic'?'PlayStation':theme==='PlayStation'?'Xbox':'Automatic';setDevice(lastInput);refreshPrefs();return}
+ if(v.startsWith('Reduced')){reduced=!reduced;document.body.classList.toggle('still',reduced);refreshPrefs();return}
+ if(v==='Choose startup audio'){trackPicker.value='';trackPicker.dataset.game=-1;trackPicker.click();return}
+ if(v==='Remove startup audio'){customTracks.delete(-1);saveTrack(-1,null);refreshPrefs();return}
+ if(v==='Choose PS5 startup video'){bootPicker.value='';bootPicker.click();return}
+ if(v==='Restore PS5 video'){bootClip='art/ps5-startup.mp4';refreshPrefs();return}
+ if(v==='Use particle startup'){URL.revokeObjectURL(bootClip);bootClip='';refreshPrefs();return}
+ if(v.endsWith('GTA VI video')){picker.value='';picker.click();return}
+ if(v==='Disable intro'||v==='Restore bundled intro'){if(clipURL.startsWith('blob:'))URL.revokeObjectURL(clipURL);clipURL=v==='Disable intro'?'':bundled;refreshPrefs();return}
+ if(v==='Fullscreen'||v==='Exit fullscreen')return $('#full').click()
+ if(v==='Choose background music'){trackPicker.value='';trackPicker.dataset.game=recent[pos-1];trackPicker.click();return}
+ if(v==='Remove background music'){saveTrack(recent[pos-1],null);customTracks.delete(recent[pos-1]);closePanel();return}
+ if(v==='Game Information'){optionParent=true;return details(true)}
+ if(v==='Trophies'&&panel==='Options'){optionParent=true;return hubAction(2)}
+ if(v==='Trophies')return trophies(null,panel==='Joe')
+ if(v==='Settings')return settings()
+ if(panel==='Control Center'){
+ if(['Sound','Accessories','Notifications'].includes(v)){returnIndex=cats.indexOf(v);return settings(v)}
+ if(v==='Profile')return topAction(4)
+ if(v==='Mic')return show('Microphone',['Back'],'No microphone connected to this preview.')
+ if(v==='Game Base')return show('Game Base',['Back'],'No friends online.')
+ if(v==='Music')return show('Music',['Back'],'No media playing.')
+ }
+ if(v==='Home'){closePanel();switchTab(0);return}
+ if(v==='Return to console select')return exitHome()
+ if(v==='Power')return show('Power',['Return to console select','Back'])
+ if(v==='Back')return panelBack()
+ if(v==='Game Library'||v==='Search')return show(v)
+ show(v,['Back'],v==='Profile'?'Joe · Local profile':v==='Accessories'?(lastInput||'Keyboard')+' connected':v==='Trophies'?played.size+' trophies earned':'Nothing here yet.')
+}
+function menu(){queueMicrotask(syncMusic);
+ panel='Control Center';cursor=0
+ const cards=recent.slice(0,4)
+ const glyphs=['M2 11l10-9 10 9M5 9v12h5v-7h4v7h5V9',paths[12],paths[13],paths[4],'M9 17V5l12-3v12M9 17a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0M21 14a3.5 3 0 1 1-7 0 3.5 3 0 1 1 7 0',paths[8],'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0m-7 7v4',paths[10],'M7 7a5 5 0 1 0 10 0 5 5 0 1 0-10 0M3 22a9 7 0 0 1 18 0',paths[6],'M12 2v10M6 5a9 9 0 1 0 12 0']
+ options=['Home','Game Library','Notifications','Game Base','Music','Sound','Mic','Accessories','Profile','Settings','Power',...cards]
+ overlay.innerHTML='<div class="center"><h2>Control Center</h2><div class="items">'+glyphs.map((d,i)=>'<button aria-label="'+options[i]+'"><svg viewBox="0 0 24 24"><path d="'+d+'"/></svg></button>').join('')+cards.map(i=>'<button class="activity" style="background-image:linear-gradient(transparent 25%,#060814fa),url(art/'+i+'.jpg)"><small>'+(played.has(i)?'1 trophy earned':'Game hub')+'</small>'+titles[i]+'</button>').join('')+'</div><output></output></div>'
+ all('.items button').forEach((el,j)=>{
+ el.onclick=()=>{cursor=j;activate()}
+ el.onpointermove=()=>{if(cursor!==j){cursor=j;highlight();fx("move")}}
+ })
+ highlight()
+}
+overlay.onclick=e=>{if(e.target===overlay)closePanel()}
+function topAction(j){if(j<2)switchTab(j);else if(j===2)show('Search');else if(j===3)settings();else show('Joe',['Profile','Trophies','Return to console select','Back'])}
+bar.forEach((b,j)=>b.onclick=()=>topAction(j))
+$('#hints').onclick=e=>{let b=e.target.closest('button');if(b)action(b.dataset.action)}
+const fxFiles=__FX__
+const fxStart={move:.081,back:.035,enter:.055,close:.22,open:.11,trophy:.17,confirm:.097,cancel:.03,prompt:.02}
+const fxGain={move:.65,back:.29,enter:.24,close:.65,open:.66,trophy:.72,confirm:.34,cancel:.34,prompt:.54}
+const fxBuffers={},voices=new Set()
+let audioCtx,master,fxLevel=60,lastFx=-100
+try{fxLevel=Number(localStorage.getItem('mock.volume')??60)}catch{}
+function audioReady(){
+ if(!window.AudioContext)return
+ if(!audioCtx){
+  audioCtx=new AudioContext({latencyHint:'interactive'})
+  master=audioCtx.createGain();master.gain.value=fxLevel/100;master.connect(audioCtx.destination)
+  for(const [name,src] of Object.entries(fxFiles)){
+   const bytes=Uint8Array.from(atob(src),c=>c.charCodeAt(0))
+   fxBuffers[name]=audioCtx.decodeAudioData(bytes.buffer)
+  }
+ }
+ if(audioCtx.state==='suspended'&&navigator.userActivation?.hasBeenActive)audioCtx.resume().catch(()=>{})
+}
+for(const ev of ['pointerdown','keydown','touchend'])document.addEventListener(ev,audioReady,true)
+audioReady()
+async function fx(name){
+ if(!audioCtx||!fxLevel)return
+ audioReady()
+ const time=performance.now()
+ if(name==='move'&&time-lastFx<48)return
+ lastFx=time
+ if(audioCtx.state==='suspended'&&navigator.userActivation?.hasBeenActive)await audioCtx.resume().catch(()=>{})
+ const buffer=await fxBuffers[name].catch(()=>null)
+ if(!buffer||audioCtx.state!=='running'||performance.now()-time>200)return
+ const voice=audioCtx.createBufferSource(),gain=audioCtx.createGain()
+ voice.buffer=buffer;gain.gain.value=fxGain[name]
+ voice.connect(gain);gain.connect(master)
+ if(voices.size>=6)voices.values().next().value.stop()
+ voices.add(voice)
+ voice.onended=()=>{voices.delete(voice);voice.disconnect();gain.disconnect()}
+ voice.start(0,fxStart[name])
+}
+function updateVolume(delta){
+ fxLevel=(fxLevel+delta+120)%120
+ if(master)master.gain.setTargetAtTime(fxLevel/100,audioCtx.currentTime,.01)
+ try{localStorage.setItem('mock.volume',fxLevel)}catch{}
+ refreshPrefs()
+ if(fxLevel)fx('move')
+}
+function inputFeedback(fn){
+ const prev=panel,wasHome=home,wasBoot=booting,before=[current,family,tab,pos,row,choice,cursor,topPos,category].join(),volume=fxLevel
+ fn()
+ if(volume!==fxLevel||wasBoot)return
+ if(confirmed==='locked'&&!home)return fx('cancel')
+ if(panel==='Control Center'&&prev!==panel)return fx('open')
+ if(prev==='Control Center'&&!panel)return fx('close')
+ if(!wasHome&&home)return fx('enter')
+ if(wasHome&&!home)return fx('back')
+ if(panel!==prev){
+  if(panel==='Launch')return fx('enter')
+  if(!panel)return fx('back')
+  if(panel==='Options'||panel==='Power')return fx('prompt')
+  return fx('confirm')
+ }
+ if(before!==[current,family,tab,pos,row,choice,cursor,topPos,category].join())fx('move')
+}
+let bootAudio
+function saveTrack(id,file){
+ try{
+ const tx=libraryDB.transaction('tracks','readwrite')
+ const tracks=tx.objectStore('tracks')
+ if(file)tracks.put(file,id)
+ else tracks.delete(id)
+ }catch{}
+}
+let libraryDB
+try{
+ const request=indexedDB.open('consoleLocalSoundtracks',1)
+ request.onupgradeneeded=()=>request.result.createObjectStore('tracks')
+ request.onsuccess=()=>{
+ libraryDB=request.result
+ const scan=libraryDB.transaction('tracks').objectStore('tracks').openCursor()
+ scan.onsuccess=()=>{
+ const c=scan.result
+ if(c){customTracks.set(c.key,c.value);c.continue()}else syncMusic()
+ }
+ }
+}catch{}
+const customTracks=new Map()
+let musicLevel=40,playingMusic=null,musicTimer,musicTarget=-1,musicVersion=0,hoverGame=null
+try{musicLevel=Number(localStorage.getItem('mock.music')??40)}catch{}
+const trackPicker=document.createElement('input')
+trackPicker.type='file';trackPicker.accept='audio/*'
+trackPicker.onchange=async()=>{
+ const file=trackPicker.files[0],id=Number(trackPicker.dataset.game)
+ if(!file)return
+ try{
+  const decoded=await audioCtx.decodeAudioData(await file.arrayBuffer())
+  customTracks.set(id,file);saveTrack(id,file)
+  closePanel();syncMusic()
+ }catch{show('Audio unavailable',['Back'],'Select a supported MP3, WAV or M4A file.')}
+}
+function setMusic(delta){
+ musicLevel=Math.max(0,Math.min(100,musicLevel+delta))
+ try{localStorage.setItem('mock.music',musicLevel)}catch{}
+ refreshPrefs()
+}
+function fadeTheme(track,target,ms){
+ cancelAnimationFrame(track.ramp)
+ const start=performance.now(),from=track.source.volume
+ function step(now){
+  const t=Math.max(0,Math.min(1,(now-start)/ms))
+  track.source.volume=from+(target-from)*t
+  if(t<1)track.ramp=requestAnimationFrame(step)
+ }
+ track.ramp=requestAnimationFrame(step)
+}
+function retireMusic(short=false){
+ if(!playingMusic)return
+ if(playingMusic.stream){
+  const track=playingMusic,ms=short?100:350
+  playingMusic=null
+  fadeTheme(track,0,ms)
+  setTimeout(()=>{track.source.pause();track.source.removeAttribute('src');track.source.load()},ms+30)
+  return
+ }
+ const {gain,source}=playingMusic,t=audioCtx.currentTime
+ gain.gain.cancelScheduledValues(t)
+ gain.gain.setTargetAtTime(0,t,short?.025:.095)
+ source.stop(t+(short?.14:.5))
+ playingMusic=null
+}
+function syncMusic(){
+ if(!audioCtx)return
+ let id=null
+ if(home&&!booting&&!tab&&!document.hidden&&musicLevel){
+  if(!panel)id=hoverGame??recent[pos-1]
+  else if($('.grid'))id=options[cursor]
+  else if(panel==='Settings'&&category==='Sound')id=recent[pos-1]
+ }
+ if(id==null)id=-1
+ if(musicTarget===id){
+  if(playingMusic?.stream){
+   if(playingMusic.target!==musicLevel){playingMusic.target=musicLevel;fadeTheme(playingMusic,musicLevel/100,160)}
+  }else if(playingMusic)playingMusic.gain.gain.setTargetAtTime(musicLevel/100,audioCtx.currentTime,.08)
+  return
+ }
+ musicTarget=id;clearTimeout(musicTimer)
+ const rev=++musicVersion
+ if(id<0){retireMusic(true);return}
+ musicTimer=setTimeout(async()=>{
+  if(rev!==musicVersion)return
+  if(playingMusic?.id===id)return
+  if(!customTracks.has(id)){
+   const source=new Audio('themes/'+id+'.mp3')
+   source.loop=true;source.volume=0
+   retireMusic()
+   const track=playingMusic={id,source,stream:true,target:musicLevel}
+   try{await source.play();if(playingMusic===track)fadeTheme(track,musicLevel/100,420)}
+   catch{if(playingMusic===track){playingMusic=null;musicTarget=-1}}
+   return
+  }
+  let buffer;try{buffer=await audioCtx.decodeAudioData(await customTracks.get(id).arrayBuffer())}catch{return}
+  if(rev!==musicVersion)return
+  retireMusic()
+  const source=audioCtx.createBufferSource(),gain=audioCtx.createGain()
+  source.buffer=buffer;source.loop=true;source.connect(gain);gain.connect(audioCtx.destination)
+  gain.gain.value=0;gain.gain.setTargetAtTime(musicLevel/100,audioCtx.currentTime,.14)
+  source.onended=()=>{source.disconnect();gain.disconnect()}
+  source.start()
+  playingMusic={id,gain,source}
+ },arrival.length?1350:290)
+}
+function musicHover(e){
+ if(!home||booting||tab||panel||e.pointerType==='touch')return
+ const tile=e.target.closest('.tile')
+ let next=tile?(recent[all('.tile').indexOf(tile)-1]??-1):null
+ if(next!==hoverGame){hoverGame=next;syncMusic()}
+}
+document.addEventListener('pointermove',musicHover)
+document.addEventListener('visibilitychange',syncMusic)
+document.addEventListener('pointerdown',()=>{hoverGame=null;queueMicrotask(syncMusic)},true)
+document.addEventListener('click',()=>setTimeout(syncMusic,0),true)
+
+function action(a){
+ hoverGame=null
+ if(panel==='Settings'&&options[cursor]?.startsWith('Game music')&&(a==='left'||a==='right'))return setMusic(a==='left'?-20:20)
+ queueMicrotask(syncMusic)
+
+ if(panel==='Settings'&&options[cursor]?.startsWith('Sound effects')&&(a==='left'||a==='right'))return updateVolume(a==='left'?-20:20)
+ inputFeedback(()=>dispatchAction(a))
+}
+document.addEventListener('click',e=>{
+ if(!e.isTrusted||booting||e.target.closest('#hints,#startup,#launch,#intro'))return
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.matches('.close')||b.textContent==='Back')return fx('back')
+ if(b.matches('.pick, .arrow, nav button, #move, .tile:not(.hot)')){
+  if(b.matches('.active'))return fx(current===4?'enter':'cancel')
+  return fx('move')
+ }
+ if(b.textContent.startsWith('Sound effects'))return
+ fx(b.matches('.more')?'prompt':b.matches('#select')&&current!==4?'cancel':'enter')
+},true)
+
+function dispatchAction(a){
+ if(!booting&&home&&a)stopArrival()
+ if(booting){if(['ok','back','menu'].includes(a))endBoot();return}
+ let d=a==='left'?-1:a==='right'?1:0,y=a==='up'?-1:a==='down'?1:0
+ if(!home){
+ if(d)shift(d);else if(y||a==='lb'||a==='rb')change(1-family);else if(a==='ok')choose(current);else if(a==='back')change(0)
+ return}
+ if(panel==='Launch'){if(a==='ok'&&$('#launch'))($('#launch video')||$('#launch')).click();else if(['ok','back','menu'].includes(a))closePanel();return}
+ if(a==='menu')return panel?closePanel():menu()
+ if(panel){
+ if(a==='back')return panelBack()
+ if(a==='ok')return activate()
+ if(panel==='Control Center'&&(d||y)){
+ let portrait=innerWidth<=innerHeight
+ if(d){let start=cursor<11?0:11,len=start?4:11;cursor=start+(cursor-start+d+len)%len}
+ if(y<0)cursor=cursor<11?(portrait&&cursor>=6?cursor-6:11+Math.min(3,Math.floor(cursor/3))):portrait&&cursor>=13?cursor-2:cursor
+ if(y>0)cursor=cursor>=11?(portrait&&cursor<13?cursor+2:0):portrait&&cursor<6?Math.min(10,cursor+6):cursor
+ highlight();return
+ }
+ if(options.length&&(d||y)){let cols=$('.grid')?(innerWidth<=760?4:6):1;cursor=Math.max(0,Math.min(options.length-1,cursor+d+y*cols));highlight()}
+ return}
+ if(a==='back'){if(row!==1){row=1;paint()}else exitHome();return}
+ if(a==='lb'||a==='rb')return switchTab(1-tab)
+ if(a==='ok')return row===0?topAction(topPos):hubAction(choice)
+ if(y&&row===1&&y<0)topPos=tab
+ if(y>0&&row===2&&$('.more')){choice=2;paint();return}
+ if(y<0&&row===2&&choice===2){choice=0;paint();return}
+ if(y)row=Math.max(0,Math.min(2,row+y))
+ if(row===2)for(const el of [$('#hero'),$('#progress')])el.getAnimations().forEach(a=>a.finish())
+ if(d&&row===2&&$('.more')){choice=Math.max(0,Math.min(2,choice+d));paint();return}
+ if(d){if(!row)topPos=(topPos+d+5)%5;else{row=1;pos=Math.max(0,Math.min(rail.children.length-1,pos+d))}}
+ paint()
+}
+let lastInput=''
+function setDevice(v){lastInput=v;let next=theme==='Automatic'?v:theme==='Xbox'?'Xbox':'PS';if(device!==next){device=next;hints()}}
+document.addEventListener('pointerdown',()=>{if(home&&!booting)stopArrival()})
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ if(e.key==='Tab'&&home){e.preventDefault();action(e.shiftKey?'left':'right');return}
+ let a={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Enter:'ok',Escape:'back',m:'menu',M:'menu',q:'lb',e:'rb'}[e.key]
+ if(!a||e.target.tagName==='INPUT'&&e.key.length===1)return
+ if(!home&&e.key==='Enter'&&e.target.tagName==='BUTTON')return
+ e.preventDefault();setDevice('');if(!e.repeat||['left','right','up','down'].includes(a))action(a)
+})
+const states=new Map()
+function readPads(t){
+ 
+ let pads;try{pads=Array.from(navigator.getGamepads?.()||[]).filter(Boolean)}catch{return}
+ for(let k of states.keys())if(!pads.some(p=>p.index===k))states.delete(k)
+ if(!pads.length&&lastInput)setDevice('')
+ for(let p of pads){
+ let kind=/054c|sony|playstation|dualshock|dualsense|wireless controller(?!.*xbox)/i.test(p.id)&&!/xbox/i.test(p.id)?'PS':'Xbox'
+ let s=states.get(p.index)||{}
+ if(!states.has(p.index)){states.set(p.index,s);setDevice(kind)}
+ let press=i=>p.buttons[i]?.pressed,raw=kind==='PS'&&p.mapping!=='standard'
+ let keys={ok:press(raw?1:0),back:press(raw?2:1),menu:press(9)||press(8)||press(16),lb:press(4),rb:press(5),left:(!raw&&press(14))||p.axes[0]<-.55,right:(!raw&&press(15))||p.axes[0]>.55,up:(!raw&&press(12))||p.axes[1]<-.55,down:(!raw&&press(13))||p.axes[1]>.55}
+ if(raw&&Math.abs(p.axes[9])<=1)keys[['up','up','right','down','down','down','left','up'][Math.round((p.axes[9]+1)*3.5)]]=true
+ for(const a in keys)if(!keys[a])s[a]=0
+ for(let [a,held] of Object.entries(keys)){
+ if(!held){s[a]=0;continue}
+ if(!s[a]||t>s[a]&&['left','right','up','down'].includes(a)){setDevice(kind);action(a);s[a]=t+(s[a]?145:390);break}
+ }
+ }
+}
+hints();setInterval(()=>{if(!document.hidden)readPads(performance.now())},16)
+setInterval(()=>$('#bar time').textContent=$('time').textContent,1000);$('#bar time').textContent=$('time').textContent
+addEventListener('resize',()=>{if(home){stopArrival();paint()}})
+</script>
+<style>
+.still *{animation:none!important;transition:none!important}
+#overlay:has(.prefs){background:radial-gradient(ellipse at 9% 111%,#202939,transparent 28%),radial-gradient(ellipse at 14% 0%,#1b1e24,transparent 19%),#0e1016;backdrop-filter:none}
+#overlay:has(.prefs) .box.prefs{inset:0;width:100%;height:100%;max-width:none;max-height:none;background:none;border:0;border-radius:0;box-shadow:none;padding:0;animation:fade .2s both;font-size:clamp(15px,min(2.26vw,4.1vh),82px);color:#e5e6ea}
+.prefs h2{margin:0;position:absolute;left:5%;top:7%;font-size:1em;font-weight:450}
+.prefs .close{right:5%;top:6%;color:#c3c6ce;font-size:1em}
+.prefs .items{position:absolute;top:17.2%;bottom:0;left:15.5%;width:69.5%;padding:0 .25em 1em 0;scrollbar-color:#555a65 #ffffff05;overscroll-behavior:contain}
+.prefs .items button{min-height:9.06vh;padding:.38em .72em;gap:.62em;font-weight:400;border-bottom:1px solid #ffffff0b;scroll-margin:.3em}
+.prefs .items button.focused{outline:2px solid #aeb8ccaa;outline-offset:-2px;box-shadow:inset 0 0 6px #b0caef14;background:#ffffff02}
+.prefs .items button:hover{background:#ffffff08}
+.prefs svg{width:.96em;height:.96em;stroke-width:1.75}
+.prefs i{display:none}
+.prefs p{position:absolute;left:15.5%;top:16%;width:69%;font-size:.8em;margin:0}
+.prefs p+.items{top:29%}
+@media(max-aspect-ratio:6/5){.prefs .items,.prefs p{left:5%;width:90%}.prefs .items button{min-height:7vh;padding:.8em}.prefs p+.items{top:31%}}
+@media(max-height:500px){.prefs p+.items{top:33%}.prefs .items button{min-height:35px}}
+@keyframes gearOpen{from{opacity:0;transform:translateY(-9px) scale(.93)}to{opacity:1;transform:none}}
+#overlay:has(.prefs){background:#03061236;backdrop-filter:blur(2px)}
+#overlay:has(.prefs) .box.prefs{inset:10.7% 14% auto auto;width:min(92vw,clamp(345px,30vw,850px),84vh);height:min(84vh,clamp(345px,30vw,850px));border-radius:1.05em;background:linear-gradient(145deg,#222c3bf7,#0b101cf7);border:1px solid #ffffff24;box-shadow:0 18px 70px #0008;font-size:clamp(14px,1.14vw,32px);padding:1.2em;transform-origin:83% top;animation:gearOpen .26s cubic-bezier(.16,.76,.26,1) both}
+.box.prefs h2,.box.prefs p,.box.prefs .items{position:static;width:100%;margin:0}
+.box.prefs h2{font-size:1.28em;padding-right:2em;margin-bottom:.6em}
+.box.prefs .close{top:.9em;right:1em;font-size:1.22em}
+.box.prefs p{margin-bottom:.8em;font-size:.88em}
+.box.prefs .items{min-height:0;padding:3px 7px 3px 3px}
+.box.prefs .items button{min-height:3em;padding:.57em .65em;gap:.8em;border-radius:.42em}
+.box.prefs .items button.focused{background:#ffffff12;outline:1.5px solid #fff9}
+.box.prefs i{display:block}
+.box.prefs svg{width:1.2em;height:1.2em}
+@media(max-width:650px){#overlay:has(.prefs) .box.prefs{right:4%;height:min(84vh,92vw)}}
+.medals,.medals em,.tlabel{display:flex;align-items:center;gap:.45em;font-style:normal}
+.medals{justify-content:space-between;gap:1em}
+#progress .medals svg,.medals svg{width:1.38em;height:1.45em}
+#home #progress:not(:empty){display:block;position:absolute;left:9%;right:auto;bottom:auto;top:88%;width:26vw;padding:1em 1.25em;border-radius:.8em;background:#0a0e19d9;font-size:clamp(12px,1.12vw,44px);transition:transform .28s,background .25s}
+#home #progress:is(.focus,:hover){transform:translateY(-8%);background:#121928}
+@media(min-width:761px) and (min-height:501px){
+ #home #progress:not(:empty){top:auto;bottom:1.6vh;font-size:clamp(11px,min(1.12vw,1.94vh),42px);padding:.68em 1.15em}
+ #home #progress progress{display:block;margin-top:.4em}
+ #home #progress .tlabel{margin-top:.35em}
+}
+.tlabel{margin-top:.7em;justify-content:space-between;font-size:1.15em}
+.tlabel small{color:#c3cedb}
+progress{width:100%;height:.32em;accent-color:#e4edff}
+#overlay:has(.awards){background:radial-gradient(ellipse at 10% 0%,#263140,#0d1017 60%);display:block}
+.box.awards{width:100%;max-height:100%;height:100%;border:0;border-radius:0;padding:5vh 10vw;background:#0e111aec;font-size:clamp(15px,1.45vw,55px);display:flex;flex-direction:column}
+.awards .close{position:absolute;top:5vh;right:10vw}
+.awards h2{font-size:1.55em}
+.awards .items{display:block;min-height:0;padding:5px;overflow:auto}
+.awards .record{width:100%;background:none;border-radius:4px;padding:.85em;gap:1.1em;border-top:1px solid #ffffff15}
+.awards .record img{width:3.4em;height:3.4em;object-fit:cover}
+.awards .summary{background:#ffffff09;margin-bottom:.6em}
+.awards .summary span{flex:1}
+.awards .record>svg{width:2.4em;flex:none}
+.record strong,.record .medals{margin-left:auto;font-weight:400;text-align:right}
+.record small{display:block;color:#b1bbcc;margin-top:.32em}
+.awards .items .focused{outline:2px solid #fff9;background:#ffffff0b}
+@media(max-aspect-ratio:6/5){#home #progress:not(:empty){width:43vw;top:83%}.box.awards{padding:5vh 4vw}.awards .record{flex-wrap:wrap;gap:.65em}.awards .medals{font-size:.84em}.awards .record>span{flex:1}}
+@media(max-width:760px) and (min-height:501px){#home #progress:not(:empty){top:76%;width:65vw}#home #progress:is(.focus,:hover){transform:scale(1.02)}}
+@media(max-height:500px){#home #progress:not(:empty){top:auto;bottom:1%;width:clamp(194px,30vw,300px);padding:.5em 1em;font-size:10px}#progress progress{display:none}#progress .tlabel{margin-top:.2em}#hints{max-width:54vw}}
+</style>
+
+
+
+
+<!-- Adapted motion and focus references
+https://github.com/khaledOghli/PS5_Online
+https://github.com/forzayt/PS5_Web_UI
+MIT License
+
+Copyright (c) 2026 PS5 Web UI Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+This is free and unencumbered software released into the public domain.
+
+Anyone is free to copy, modify, publish, use, compile, sell, or
+distribute this software, either in source code form or as a compiled
+binary, for any purpose, commercial or non-commercial, and by any
+means.
+
+In jurisdictions that recognize copyright laws, the author or authors
+of this software dedicate any and all copyright interest in the
+software to the public domain. We make this dedication for the benefit
+of the public at large and to the detriment of our heirs and
+successors. We intend this dedication to be an overt act of
+relinquishment in perpetuity of all present and future rights to this
+software under copyright law.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS BE LIABLE FOR ANY CLAIM, DAMAGES OR
+OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+OTHER DEALINGS IN THE SOFTWARE.
+
+For more information, please refer to <https://unlicense.org>
+
+-->
+
+

@@ -1,0 +1,43 @@
+.unlock{display:flex;flex-direction:column;gap:8px;width:min(92vw,400px);max-height:94vh;overflow:auto;position:relative;background:linear-gradient(140deg,#253246,#0b111e);border:1px solid #ffffff24;border-radius:22px;padding:24px;box-shadow:0 20px 70px #0008;animation:lift .25s;text-align:center;justify-content:flex-start}
+.unlock img{width:55px;border-radius:12px}
+.unlock h2{margin:0 0 6px;font-weight:400}
+.unlock input{width:100%;text-align:center;letter-spacing:.6em;padding:8px 0 8px .6em;font-size:23px;border:1px solid #ffffff55;border-radius:10px;background:#0004;color:white}
+.unlock [role=status]{min-height:20px;font-size:14px;color:#badeff}
+.pinbuttons,.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:100%}
+.unlock button{border-radius:11px;padding:10px 4px;background:#ffffff13}
+.unlock .sel,.unlock button:hover{background:white;color:#101827}
+.unlock .quit{position:absolute;top:14px;right:14px;width:36px}
+.pinbuttons{grid-template-columns:1fr 1fr;margin-top:8px}
+.pinbuttons button{border-radius:25px;font-weight:500}
+@media(max-height:550px){.unlock{padding:10px;gap:3px}.unlock img,.unlock small{display:none}.unlock button{padding:5px}.unlock h2{font-size:18px}}
+/* Get Password offer gate */
+.unlock.offers{width:min(94vw,470px);gap:9px}
+.unlock.offers h2{margin-bottom:0}
+.unlock .offerLead{margin:0;font-size:14px;line-height:1.45;color:#dbe7f8}
+.unlock .offerLead b{font-weight:600;color:#fff}
+.lockedpass{position:relative;width:100%}
+.unlock .lockedpass input{width:100%;padding:9px 46px;text-align:center;letter-spacing:.55em;font-size:22px;border:1px solid #ffffff45;border-radius:11px;background:#0005;color:#fff;filter:blur(5px);user-select:none;pointer-events:none}
+.lockedpass svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:21px;height:21px;color:#dbe7f8;pointer-events:none}
+.unlock .lockedpass.revealed input{padding:9px 14px 9px .4em;filter:none;border-color:#7ee0a0;background:#0b2a1d66;box-shadow:0 0 0 2px #7ee0a033;letter-spacing:.4em;pointer-events:auto;user-select:text}
+.offerList{display:flex;flex-direction:column;gap:7px;width:100%;max-height:min(34vh,250px);overflow:auto;overscroll-behavior:contain;padding:2px 3px 2px 2px;scrollbar-width:thin}
+.offer{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 11px;border-radius:12px;background:#ffffff10;border:1px solid #ffffff14;color:#fff;text-decoration:none;transition:background .15s,border-color .15s;flex:none}
+.offer:hover,.offer.sel{background:#ffffff26;border-color:#ffffff66;outline:1.5px solid #ffffffb0;outline-offset:0;color:#fff}
+.offer.opened{border-color:#7ee0a088;background:#7ee0a014}
+.offerIcon{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;overflow:hidden;background:#ffffff16;border:1px solid #ffffff1f;font-size:13px;font-weight:600;font-style:normal}
+.offerIcon img{width:100%;height:100%;object-fit:cover;display:block}
+.offerIcon i{font-style:normal}
+.offerText{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.offerText b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offerText small{font-size:12px;color:#a9c2e6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offer.opened .offerText small{color:#8fe6b0}
+.offerGo{flex:none;font-size:15px;opacity:.65}
+.offerNote{font-size:13px;color:#badeff;padding:14px 6px;text-align:center}
+.offerNote button{display:inline-block;width:auto;padding:4px 10px;margin-left:4px;border-radius:8px;font-size:12px}
+.unlock .offerStatus{min-height:36px;font-size:12.5px;line-height:1.42;color:#cfe2ff}
+.offerActions{display:flex;flex-direction:column;gap:7px;width:100%}
+.unlock .offerActions button{width:100%;border-radius:25px;padding:10px 12px;font-weight:500}
+.unlock .offerActions .primary{background:#e9f1ff;color:#101827}
+.unlock .offerActions .ghost{background:transparent;border:1px solid #ffffff30;color:#cfe0f7}
+.unlock .offerActions button:disabled{opacity:.55}
+.unlock .offerActions .ghost:hover{background:#ffffff1c;color:#fff}
+@media(max-height:550px){.unlock.offers .offerList{max-height:min(36vh,170px)}.unlock.offers .offer{padding:5px 8px;gap:8px}.unlock.offers .offerIcon{width:34px;height:34px;border-radius:9px}.unlock.offers .offerLead{font-size:12.5px}.unlock.offers .offerStatus{min-height:30px;font-size:11.5px}.unlock.offers .offerActions button{padding:7px 10px}}

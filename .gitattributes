@@ -1,0 +1,2 @@
+# Keep generated/bundled and media files byte-for-byte as built.
+* -text

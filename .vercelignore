@@ -1,0 +1,6 @@
+# Development sources and scratch files are not part of the deployed site.
+work/
+.git/
+outputs/AI-HANDOFF.txt
+outputs/project-paths.txt
+outputs/PS5-menu-references.zip
