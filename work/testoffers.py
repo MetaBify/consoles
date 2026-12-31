@@ -7,11 +7,16 @@ Uses the real offer feed; check2.php is answered by a local route so the
 """
 import json
 import os
+import sys
 import urllib.parse
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from pin import pin_code
+
+PIN = pin_code()  # decrypted from the AES-GCM blob in work/react/components.jsx
 ROOT = Path(__file__).resolve().parent.parent
 URL = os.environ.get("OFFERS_TEST_URL", (ROOT / "outputs/index.html").as_uri())
 ICON = "https://cdn.affise.com/affise-media-service-prod/offers/962/104788/1136540402.200x200.png"
@@ -91,7 +96,7 @@ def main():
         assert 1 <= n <= 10, n
         body = p.inner_text(".unlock.offers")
         assert "complete any one of the offers below" in body.replace("\n", " ").lower()
-        assert "7752" not in body
+        assert PIN not in body
         assert p.locator(".lockedpass input").get_attribute("type") == "password"
         blur = p.eval_on_selector(".lockedpass input", "e => getComputedStyle(e).filter")
         assert "blur" in blur, blur
@@ -155,8 +160,8 @@ def main():
         p.get_by_text("I completed an offer — Check now", exact=False).click()
         p.wait_for_selector(".unlock.unlocked", timeout=8000)
         unlocked_body = p.inner_text(".unlock.unlocked")
-        assert "7752" in unlocked_body
-        assert p.locator(".lockedpass.revealed input").input_value() == "7752"
+        assert PIN in unlocked_body
+        assert p.locator(".lockedpass.revealed input").input_value() == PIN
         assert p.eval_on_selector(".lockedpass.revealed input", "e => getComputedStyle(e).filter") == "none"
         p.wait_for_timeout(250)
         p.screenshot(path=str(ROOT / "work/offers-unlocked.png"))
@@ -166,7 +171,7 @@ def main():
         p.keyboard.press("Escape")
         p.wait_for_function("panel === ''")
 
-        # ---------- 3. regression: PIN entry still works, wrong PIN then 7752 ----------
+        # ---------- 3. regression: PIN entry still works, wrong PIN then the real PIN ----------
         p.reload()
         p.wait_for_timeout(600)
         p.keyboard.press("Enter")
@@ -176,11 +181,12 @@ def main():
         p.wait_for_timeout(450)
         p.keyboard.press("Enter")
         p.wait_for_selector(".unlock", timeout=5000)
-        p.keyboard.type("9876")
+        wrong = "9876" if PIN != "9876" else "1234"
+        p.keyboard.type(wrong)
         p.keyboard.press("Enter")
-        assert "Incorrect" in p.inner_text(".unlock")
+        p.wait_for_function("document.querySelector('.unlock [role=status]')?.textContent.includes('Incorrect')", timeout=4000)
         p.wait_for_timeout(200)
-        p.keyboard.type("7752")
+        p.keyboard.type(PIN)
         p.keyboard.press("Enter")
         p.wait_for_function("unlocked === true && panel === 'Launch'", timeout=5000)
         print("unlocked via PIN -> panel:", p.evaluate("panel"))

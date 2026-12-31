@@ -1,8 +1,9 @@
 exec(open('work/audit.py').read().split(" key('Enter','Enter')")[0]+"""
  p.set_default_timeout(3500)
  key('Enter','Enter','Enter')
+ p.wait_for_timeout(300)  # let the password dialog mount before sending pad presses
  p.evaluate("pads=[{index:0,id:'DualShock 4 054c',buttons:[],axes:[0,0],mapping:'standard'}]")
- for i in [12,12,14,0,0,15,12,0,12,0,13,13,13,13,0]:
+ for i in [12,12,0,12,12,15,0,14,0,14,0,13,13,13,13,0]:
   p.evaluate('i=>pads[0].buttons[i]={pressed:true}',i)
   p.wait_for_timeout(65)
   p.evaluate('pads[0].buttons=[]')

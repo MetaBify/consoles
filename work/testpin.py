@@ -1,3 +1,7 @@
+import os, sys
+sys.path.insert(0, os.path.join(os.getcwd(), 'work'))
+from pin import pin_code
+pin = pin_code()  # decrypted from the AES-GCM blob in work/react/components.jsx
 exec(open('work/audit.py').read().split(" key('Enter','Enter')")[0]+"""
  p.set_default_timeout(3000)
  p.on('pageerror',lambda e: print(e))
@@ -12,17 +16,18 @@ exec(open('work/audit.py').read().split(" key('Enter','Enter')")[0]+"""
  p.get_by_text('Get Password',exact=True).click()
  p.wait_for_selector('.unlock.offers .offerList',timeout=3000)
  assert 'complete any one' in p.inner_text('.unlock.offers').lower()
- assert '7752' not in p.inner_text('.unlock.offers')
+ assert pin not in p.inner_text('.unlock.offers')
  assert p.locator('.lockedpass input').get_attribute('type')=='password'
  assert 'blur' in p.eval_on_selector('.lockedpass input','e=>getComputedStyle(e).filter')
  p.get_by_text('Enter password instead',exact=True).click()
  p.wait_for_selector('.pinpad')
- p.keyboard.type('9876')
+ wrong='9876' if pin!='9876' else '1234'
+ p.keyboard.type(wrong)
  key('Enter')
- assert 'Incorrect' in p.inner_text('.unlock')
+ p.wait_for_function("document.querySelector('.unlock [role=status]')?.textContent.includes('Incorrect')",timeout=4000)
  p.wait_for_timeout(300)
  p.screenshot(path='work/pin.png')
- p.keyboard.type('7752')
+ p.keyboard.type(pin)
  key('Enter')
  print(p.evaluate('[panel,unlocked]'))
  assert p.evaluate("panel==='Launch' && unlocked")
@@ -31,7 +36,7 @@ exec(open('work/audit.py').read().split(" key('Enter','Enter')")[0]+"""
  key('Escape')
  p.reload()
  key('Enter','Enter','Enter')
- for d in '7752':p.locator('.pinpad button').get_by_text(d,exact=True).click()
+ for d in pin:p.locator('.pinpad button').get_by_text(d,exact=True).click()
  p.locator('.pinbuttons button').first.click()
  assert p.evaluate('unlocked')
  print(errors)

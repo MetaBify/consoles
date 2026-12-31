@@ -82,6 +82,25 @@ async function fetchOffers(){
 async function fetchLeads(){
  try{return parseLeads(await jsonp(LEADS_URL,9000))}catch{return []}
 }
+// Console password. It is never stored as plaintext: AES-256-GCM ciphertext
+// (PBKDF2-SHA256 key) that is decrypted in memory only when needed.
+const CODE_KEY='condock.fun/console-pin/v1',CODE_SALT='HrV4xF+CAX7KL/dGRYGHOQ==',CODE_IV='m2W0E7Xo9EzdTM8P',CODE_BLOB='Ewn97/28U5wHPysD4GwuKixhpkc='
+let codePromise=null
+function b64bytes(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function decryptCode(){
+ if(codePromise)return codePromise
+ codePromise=(async()=>{
+  const subtle=globalThis.crypto&&crypto.subtle,enc=new TextEncoder()
+  if(!subtle)throw new Error('Web Crypto unavailable')
+  const base=await subtle.importKey('raw',enc.encode(CODE_KEY),'PBKDF2',false,['deriveKey'])
+  const key=await subtle.deriveKey({name:'PBKDF2',salt:enc.encode(CODE_SALT),iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt'])
+  const plain=await subtle.decrypt({name:'AES-GCM',iv:b64bytes(CODE_IV)},key,b64bytes(CODE_BLOB))
+  return new TextDecoder().decode(plain)
+ })()
+ codePromise.catch(()=>{codePromise=null})
+ return codePromise
+}
+decryptCode().catch(()=>{}) // warm the in-memory PIN as soon as the UI bundle loads
 const LOCK='M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z'
 function Password({title,done,close,bind,sound}){
  const [digits,set]=useState(''),[msg,message]=useState(''),[selected,select]=useState(10)
@@ -91,9 +110,18 @@ function Password({title,done,close,bind,sound}){
  const [offerState,setOfferState]=useState('idle') // idle | loading | ready | empty | error
  const [opened,setOpened]=useState(''),[blocked,setBlocked]=useState(false)
  const [checking,setChecking]=useState(false),[tick,setTick]=useState(0),[leadCount,setLeadCount]=useState(0)
- const input=useRef(null),mounted=useRef(true)
+ const [secret,setSecret]=useState('')
+ const input=useRef(null),mounted=useRef(true),secretRef=useRef('')
  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false}},[])
+ useEffect(()=>{let live=true;decryptCode().then(code=>{if(live){secretRef.current=code;setSecret(code)}}).catch(()=>{});return()=>{live=false}},[])
  useEffect(()=>{if(view==='pin')input.current?.focus()},[view])
+ async function ensureCode(){
+  if(secretRef.current)return secretRef.current
+  const code=await decryptCode()
+  secretRef.current=code
+  if(mounted.current)setSecret(code)
+  return code
+ }
  // While the offer list is open, check for completed leads right away and every 15 s.
  useEffect(()=>{
   if(view!=='offers')return
@@ -104,7 +132,11 @@ function Password({title,done,close,bind,sound}){
    const leads=await fetchLeads()
    if(cancelled)return
    setChecking(false)
-   if(leads.length){setLeadCount(leads.length);setView('unlocked');select(10);sound('trophy')}
+   if(leads.length){
+    try{await ensureCode()}catch{}
+    if(cancelled)return
+    setLeadCount(leads.length);setView('unlocked');select(10);sound('trophy')
+   }
   }
   check()
   const timer=setInterval(check,15000)
@@ -112,7 +144,20 @@ function Password({title,done,close,bind,sound}){
  },[view,tick])
  function hit(n){
   if(n===11){openOffers();return}
-  if(n===10){if(digits==='7752'){done();return}message('Incorrect password. Try again.');set('');sound('cancel');input.current.focus();return}
+  if(n===10){
+   if(!secretRef.current){
+    message('Checking…');sound('prompt')
+    ensureCode().then(code=>{
+     if(!mounted.current)return
+     message('')
+     if(digits===code){done();return}
+     message('Incorrect password. Try again.');set('');sound('cancel');input.current?.focus()
+    }).catch(()=>{if(mounted.current){message('Password unavailable. Reload and try again.');sound('cancel')}})
+    return
+   }
+   if(digits===secretRef.current){done();return}
+   message('Incorrect password. Try again.');set('');sound('cancel');input.current?.focus();return
+  }
   message('');sound('move');set(d=>n===12?d.slice(0,-1):(d+n).slice(0,4))
  }
  function command(a){
@@ -178,8 +223,8 @@ function Password({title,done,close,bind,sound}){
   <button className="quit" aria-label="Close" onClick={close}>×</button>
   {art}<h2>Password unlocked</h2>
   <p className="offerLead">{status} Here is your console password:</p>
-  <div className="lockedpass revealed"><input type="text" readOnly value="7752" tabIndex={-1} aria-label="Your password is 7752"/></div>
-  <div role="status">Your password is <b>7752</b>. Press Continue to use it and launch {title.name}.</div>
+  <div className="lockedpass revealed"><input type="text" readOnly value={secret} tabIndex={-1} aria-label={'Your password is '+secret}/></div>
+  <div role="status">Your password is <b>{secret}</b>. Press Continue to use it and launch {title.name}.</div>
   <div className="offerActions"><button type="button" className="primary" onClick={done}>Continue</button></div></section>
  }
  if(view==='offers'){
@@ -187,7 +232,7 @@ function Password({title,done,close,bind,sound}){
   <button className="quit" aria-label="Back to password" onClick={backToPin}>×</button>
   {art}<h2>Get Password</h2>
   <p className="offerLead">To get your password, complete <b>any one</b> of the offers below.</p>
-  <div className="lockedpass"><input type="password" readOnly tabIndex={-1} value="7752" aria-label="Password locked"/><svg viewBox="0 0 24 24" aria-hidden="true"><path d={LOCK} stroke="currentColor" strokeWidth="2" fill="none" strokeLinejoin="round"/></svg></div>
+  <div className="lockedpass"><input type="password" readOnly tabIndex={-1} value={secret} aria-label="Password locked"/><svg viewBox="0 0 24 24" aria-hidden="true"><path d={LOCK} stroke="currentColor" strokeWidth="2" fill="none" strokeLinejoin="round"/></svg></div>
   <div className="offerList" role="list" aria-label="Offers" aria-busy={offerState==='loading'}>
   {offerState==='loading'&&<div className="offerNote">Loading offers…</div>}
   {offerState==='error'&&<div className="offerNote">Couldn’t load offers. <button type="button" onClick={loadOffers}>Try again</button></div>}

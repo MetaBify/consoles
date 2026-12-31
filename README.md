@@ -8,7 +8,7 @@ Open `outputs/index.html` in Edge or Chrome. No server is required for local use
 
 - **Mouse / keyboard:** arrows move, Enter selects, Esc goes back, Q/E switch tabs, M opens Control Center.
 - **Controller:** D-pad, Cross/A, Circle/B, L1/R1, and the Options/Menu button.
-- Press **Enter** on a game to launch it. The first launch asks for the four-digit password (`7752`).
+- Press **Enter** on a game to launch it. The first launch asks for the four-digit password. It is not stored as plaintext: the code is AES-256-GCM encrypted in `work/react/components.jsx` and decrypted in memory by the app (and by `work/pin.py`, which the tests use).
 
 ### Get Password -> offers
 
@@ -44,6 +44,7 @@ work/                     sources used to rebuild outputs/
   home.txt                dashboard HTML/CSS/JS (input, menus, playback, trophies)
   picker.html             console picker + startup particles
   pack.py                 copies art, inlines styles/scripts, writes outputs/index.html
+  pin.py                  decrypts the encrypted console PIN for the tests (node work/pin.py prints it)
   testoffers.py           Playwright test for the offer gate
   testpin.py / padcheck.py / audit.py  Playwright regression tests
 ```
